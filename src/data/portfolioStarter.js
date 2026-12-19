@@ -1,16 +1,377 @@
-export const starterProjects=[
-{"id":"invo","title":"Sadab Invo","desc":"React Native inventory and billing foundation.","github":"https://github.com/shinuXcode/invo","status":"Running","tags":["React Native","Inventory"],"logoText":"SI"},
-{"id":"sinvo","title":"Sinvo","desc":"Offline-first shop inventory, billing and business management.","github":"https://github.com/shinuXcode/sinvo","status":"Running","tags":["React","PWA"],"logoText":"S"},
-{"id":"new-note","title":"New Note","desc":"Handwriting and note-taking app prototype with pen tools, lasso and local backup.","github":"https://github.com/shinuXcode/New-note","status":"Running","tags":["Flutter","Notes"],"logoText":"NN"},
-{"id":"zero-trust","title":"Zero Trust","desc":"Local-first browser utilities for PDF, images and QR codes.","github":"https://github.com/piyareBackend/Zero-trust","status":"Running","tags":["Web","Utilities"],"logoText":"ZT"},
-{"id":"zero-cost","title":"Zero-Cost Dev Stack","desc":"Discovery directory for free developer tools.","github":"https://github.com/shinuXcode/-awesome-free-stack","status":"Running","tags":["Next.js","Tools"],"logoText":"ZD"},
-{id:'snotee',title:'Snotee',desc:'Offline-first handwriting, note-taking and PDF annotation workspace with optional user-owned cloud storage.',status:'Running',tags:['Flutter','Notes','PDF'],github:'https://github.com/shinuXcode/Snote',link:'https://snotee.vercel.app',featured:true,features:['Handwriting and PDF annotation','Local-first notes and backup','Optional BYOC sync'],logoText:'SN'},
-{id:'sbill',title:'SBILL',desc:'Offline-first billing and inventory management for retail shops, with invoices and payment tracking.',status:'Running',tags:['Flutter','SQLite','Billing'],github:'https://github.com/shinuXcode/shop-inventory-app',featured:true,features:['Inventory and billing','Invoice generation','Cash and UPI workflows'],logoText:'SB'},
-{id:'pmt',title:'Piyare Mobile Telecom',desc:'Mobile retail storefront and management system for products, orders and repair tracking.',status:'Running',tags:['Web','Retail','Management'],github:'https://github.com/piyareBackend/Shop-pmt',link:'https://shop-pmt.vercel.app',featured:true,features:['Customer storefront','Repair tracking','Admin management'],logoText:'PM'},
-{id:'reader',title:'Reader',desc:'Offline-first cross-platform ebook reader with customizable reading experience.',status:'Running',tags:['Reading','Ebooks'],github:'https://github.com/shinuXcode/Reader',logoText:'R'},
-{id:'physics',title:'Sadab Physics Lab',desc:'Interactive physics experiments and formula exploration for JEE, NEET and CBSE learners.',status:'Running',tags:['Physics','Simulation'],link:'/lab/crtm.html',logoText:'PL'},
-{id:'portfolio',title:'Sadab.dev',desc:'Personal developer portfolio with project showcase, simulations and CMS.',status:'Running',tags:['React','Vite','CMS'],github:'https://github.com/shinuXcode/sadab-portfolio',link:'/',logoText:'SD'}
+export const starterProjects = [
+  {
+    "id": "snotee",
+    "title": "Snotee",
+    "desc": "An offline-first handwriting and note-taking workspace with PDF annotation, local files and optional user-owned cloud storage.",
+    "status": "In development",
+    "tags": [
+      "Flutter",
+      "SQLite",
+      "Handwriting",
+      "PDF",
+      "BYOC"
+    ],
+    "github": "https://github.com/shinuXcode/Snote",
+    "link": "https://snotee.vercel.app",
+    "featured": true,
+    "showLiveButton": true,
+    "showGithubButton": true,
+    "features": [
+      "Handwriting and rich-text notes",
+      "PDF import, annotation and export",
+      "Local-first storage; no Snotee account required",
+      "Optional encrypted BYOC storage adapters"
+    ],
+    "problem": "A note-taking app should remain usable without forcing an account or a vendor-owned cloud.",
+    "solution": "Keep notes on-device and let users connect storage they already control.",
+    "logoText": "SN",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#151515\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">SN</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "sbill",
+    "title": "SBILL",
+    "desc": "Offline-first billing and shop-management software designed around Indian retail workflows.",
+    "status": "In development",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "SQLite",
+      "POS",
+      "Retail"
+    ],
+    "github": "https://github.com/shinuXcode/shop-inventory-app",
+    "featured": true,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "POS billing and inventory management",
+      "GST, CGST/SGST and IGST calculations",
+      "A4 invoices and 80 mm thermal PDF receipts",
+      "Customer and supplier ledgers, returns and backups"
+    ],
+    "problem": "Small shops need practical billing and stock workflows without depending on a permanent internet connection.",
+    "solution": "Use local SQLite as the working source of truth, with optional cloud capabilities.",
+    "logoText": "SB",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#2447a5\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">SB</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "sinvo",
+    "title": "Sinvo",
+    "desc": "A local-first shop inventory and billing PWA with an Android WebView wrapper.",
+    "status": "Functional MVP",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "PWA",
+      "IndexedDB"
+    ],
+    "github": "https://github.com/shinuXcode/sinvo",
+    "featured": true,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Product and stock management",
+      "Billing and sales history",
+      "Customer credit tracking and reports",
+      "Offline browser storage and JSON backup"
+    ],
+    "problem": "Shop tools should continue to work when connectivity is unreliable.",
+    "solution": "Use IndexedDB and a PWA shell rather than requiring a hosted database or account.",
+    "logoText": "S",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#175b48\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">S</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "invo",
+    "title": "Sadab Invo",
+    "desc": "An early React Native and Expo foundation for mobile shop inventory and billing.",
+    "status": "Prototype",
+    "tags": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "AsyncStorage"
+    ],
+    "github": "https://github.com/shinuXcode/invo",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Local product inventory",
+      "Fast name, SKU, category and IMEI search",
+      "Stock value and low-stock metrics",
+      "Local persistence with Android build workflow"
+    ],
+    "problem": "A lightweight mobile-first foundation for shop stock management.",
+    "solution": "Start with local-first product records and a compact mobile workflow.",
+    "logoText": "IN",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#6b4da3\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">IN</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "shop-pmt",
+    "title": "Shop-PMT",
+    "desc": "A unified commerce and shop-operations platform for Piyare Mobile Telecom, spanning storefront, customer app and management app.",
+    "status": "In development",
+    "tags": [
+      "Flutter",
+      "Next.js",
+      "Cloudflare",
+      "D1",
+      "Retail"
+    ],
+    "github": "https://github.com/piyareBackend/Shop-pmt",
+    "featured": true,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Customer storefront and mobile app",
+      "Management app for POS, inventory, orders and repairs",
+      "Shared API and transactional data model",
+      "Offline-first clients with sync architecture"
+    ],
+    "problem": "Retail operations were fragmented across customer ordering, shop inventory and repair workflows.",
+    "solution": "Build a shared platform with storefront, customer and staff-facing applications.",
+    "logoText": "PMT",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#1c5fa8\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"34\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">PMT</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "new-note",
+    "title": "New Note",
+    "desc": "A Flutter handwriting notebook prototype with stylus tools, page controls and PDF workflows.",
+    "status": "Prototype",
+    "tags": [
+      "Flutter",
+      "Handwriting",
+      "Stylus",
+      "PDF"
+    ],
+    "github": "https://github.com/shinuXcode/New-note",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Folders, favourites, trash and local backup",
+      "Pen, highlighter, eraser, lasso and shapes",
+      "Stylus pressure, palm rejection and toolbar options",
+      "PDF import/annotation and export"
+    ],
+    "problem": "A handwriting-focused notebook needs responsive pen tools and useful page workflows.",
+    "solution": "Prototype a stylus-first canvas with local-first notebook storage.",
+    "logoText": "NN",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#265c70\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">NN</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "reader",
+    "title": "Reader",
+    "desc": "An early-stage ebook-reader project. Public repository content is not yet available, so detailed capabilities are not claimed.",
+    "status": "Concept",
+    "tags": [
+      "Reading",
+      "Ebooks",
+      "Product concept"
+    ],
+    "github": "https://github.com/shinuXcode/Reader",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Product direction: offline-first reading",
+      "Detailed feature set and release status are not published yet"
+    ],
+    "logoText": "R",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#55504a\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">R</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "physics-lab",
+    "title": "Sadab Physics Lab",
+    "desc": "Interactive physics experiments and calculators for mechanics, rotational motion and exam preparation.",
+    "status": "Active",
+    "tags": [
+      "Physics",
+      "JEE",
+      "NEET",
+      "CBSE",
+      "Three.js"
+    ],
+    "link": "/lab/crtm.html",
+    "featured": true,
+    "showLiveButton": true,
+    "showGithubButton": false,
+    "features": [
+      "3D rolling and rotational mechanics lab",
+      "Rolling, slipping and friction analysis",
+      "Mechanics experiments and formula calculators",
+      "Pause, reset, step and experiment controls"
+    ],
+    "problem": "Physics becomes easier to reason about when variables and forces can be explored interactively.",
+    "solution": "Build small browser-based experiments alongside explanations and calculations.",
+    "logoText": "PL",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#94384c\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">PL</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "zero-trust",
+    "title": "Zero Trust",
+    "desc": "Privacy-first, local-first browser utilities for PDF, image, QR and developer workflows.",
+    "status": "MVP",
+    "tags": [
+      "Web",
+      "Privacy",
+      "PWA",
+      "PDF",
+      "Utilities"
+    ],
+    "github": "https://github.com/piyareBackend/Zero-trust",
+    "featured": true,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "PDF merge, split, compress and conversions",
+      "Image compression, resizing and cropping",
+      "QR tools and developer utilities",
+      "Local-first processing for core tools"
+    ],
+    "problem": "Everyday file tasks should not require uploading sensitive content to an unknown server.",
+    "solution": "Run the core processing in the browser and avoid mandatory accounts or databases.",
+    "logoText": "ZT",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#27675e\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">ZT</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "zero-cost-stack",
+    "title": "Zero-Cost Dev Stack",
+    "desc": "A curated directory of free and low-cost tools for building software.",
+    "status": "Maintained",
+    "tags": [
+      "Developer tools",
+      "Open source",
+      "Directory"
+    ],
+    "github": "https://github.com/shinuXcode/-awesome-free-stack",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Discover free developer tools",
+      "Organise useful services and resources",
+      "Reduce the cost of learning and prototyping"
+    ],
+    "logoText": "ZD",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#454b5c\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">Z0</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "sadab-dev",
+    "title": "Sadab.dev",
+    "desc": "This portfolio: a CMS-managed home for projects, experiments, writing and interactive demos.",
+    "status": "Live",
+    "tags": [
+      "React",
+      "Vite",
+      "CMS",
+      "Portfolio"
+    ],
+    "github": "https://github.com/shinuXcode/sadab-portfolio",
+    "link": "/",
+    "featured": false,
+    "showLiveButton": true,
+    "showGithubButton": true,
+    "features": [
+      "Project and simulation catalogue",
+      "CMS-driven pages, copy, themes and media",
+      "Interactive physics previews",
+      "Multilingual AI guide when configured"
+    ],
+    "logoText": "SD",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#191815\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">SD</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true
+  }
 ];
-export const starterQuote='Build to understand. Understand to build better.';
-
-export const starterSimulations=[{id:'physics-lab',title:'Sadab Physics Lab',desc:'Interactive physics experiments and formulas.',link:'/lab/crtm.html',type:'simulation',status:'Running',tags:['Physics','JEE','CBSE'],logoText:'PL'},{id:'rolling',title:'Rolling motion',desc:'Explore rolling and rotational mechanics.',link:'/lab/rotation.html',type:'simulation',status:'Running',tags:['Physics','Mechanics'],logoText:'RM'},{id:'formulas',title:'Formula explorer',desc:'Physics topics and formulas.',link:'/lab/physics-topics.html',type:'simulation',status:'Running',tags:['Physics'],logoText:'FE'},{id:'mechanics',title:'Mechanics',desc:'Rotational mechanics experiments.',link:'/lab/mechanics.html',type:'simulation',status:'Running',tags:['Physics','Mechanics'],logoText:'ME'}];
+export const starterQuote = "I build to learn, then refine until it becomes useful.";
+export const starterSimulations = [
+  {
+    "id": "physics-lab",
+    "title": "Sadab Physics Lab — 3D rolling",
+    "desc": "Explore rolling, slipping, friction and force directions in a 3D mechanics experiment.",
+    "link": "/lab/crtm.html",
+    "type": "simulation",
+    "status": "Active",
+    "tags": [
+      "Physics",
+      "JEE",
+      "3D",
+      "Rolling"
+    ],
+    "logoText": "3D",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#94384c\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">3D</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true,
+    "showPreview": true,
+    "showLaunchButton": true,
+    "showFullScreenButton": true
+  },
+  {
+    "id": "rolling",
+    "title": "Rolling motion",
+    "desc": "A 2D rolling model with adjustable mass, radius, inertia and friction.",
+    "link": "/lab/rotation.html",
+    "type": "simulation",
+    "status": "Active",
+    "tags": [
+      "Physics",
+      "Mechanics",
+      "Rolling"
+    ],
+    "logoText": "RM",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#356b8a\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">RM</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true,
+    "showPreview": true,
+    "showLaunchButton": true,
+    "showFullScreenButton": true
+  },
+  {
+    "id": "mechanics",
+    "title": "Rotational mechanics",
+    "desc": "Explore rotational mechanics experiments, variables and model assumptions.",
+    "link": "/lab/mechanics.html",
+    "type": "simulation",
+    "status": "Active",
+    "tags": [
+      "Physics",
+      "Mechanics",
+      "Rotation"
+    ],
+    "logoText": "ME",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#476453\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">ME</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true,
+    "showPreview": true,
+    "showLaunchButton": true,
+    "showFullScreenButton": true
+  },
+  {
+    "id": "formula-explorer",
+    "title": "Physics formula explorer",
+    "desc": "Interactive formula calculators and plots for mechanics topics.",
+    "link": "/lab/physics-topics.html",
+    "type": "simulation",
+    "status": "Active",
+    "tags": [
+      "Physics",
+      "Formulas",
+      "JEE",
+      "CBSE"
+    ],
+    "logoText": "FX",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#65558f\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">FX</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
+    "visible": true,
+    "showPreview": true,
+    "showLaunchButton": true,
+    "showFullScreenButton": true
+  }
+];
