@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Vite production build
+    name: API syntax and Vite production build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -21,6 +21,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check server-side JavaScript syntax
+        run: |
+          node --check api/ai-guide.mjs
+          node --check api/_lib/cms.mjs
+          node --check api/_lib/defaultContent.mjs
+          node --check localApiPlugin.mjs
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build production bundle
