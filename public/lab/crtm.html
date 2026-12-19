@@ -484,6 +484,10 @@
     // 3. THREE.JS BRIGHT STUDIO SCENE
     // =========================================================================
     const wrap3d = document.getElementById('canvas-3d');
+    if (!window.THREE || !THREE.OrbitControls) {
+      wrap3d.textContent = '3D engine could not load. Check your connection and reload this page.';
+      throw new Error('3D dependencies unavailable');
+    }
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf8fafc);
     scene.fog = new THREE.Fog(0xf8fafc, 28, 72);
@@ -491,10 +495,16 @@
     const camera = new THREE.PerspectiveCamera(40, wrap3d.clientWidth / Math.max(1, wrap3d.clientHeight), 0.1, 120);
     camera.position.set(0, 4.6, 13.5);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
+    } catch (error) {
+      wrap3d.textContent = 'WebGL is unavailable on this device or browser. Enable hardware acceleration or try another browser.';
+      throw error;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(wrap3d.clientWidth, wrap3d.clientHeight);
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = false;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap3d.appendChild(renderer.domElement);
 
@@ -509,7 +519,7 @@
     const sun = new THREE.DirectionalLight(0xffffff, 0.85);
     sun.position.set(8, 18, 10);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(512, 512);
     sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
     sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
     scene.add(sun);
@@ -1044,6 +1054,7 @@
       syncAll();
     }
     window.addEventListener('resize', handleResize);
+    if (window.ResizeObserver) new ResizeObserver(handleResize).observe(wrap3d);
 
     // =========================================================================
     // 7. ANIMATION LOOP
