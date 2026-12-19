@@ -1,0 +1,18 @@
+/* Portfolio polish: scoped additions preserve CMS themes and admin styles. */
+.portfolio-home .portfolio-hero{padding:clamp(2rem,6vw,5.5rem) 0;align-items:center;gap:clamp(1.5rem,5vw,5rem)}
+.portfolio-home .hero-title{font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+.portfolio-home .hero-sub,.lab-workspace .hero-sub{line-height:1.65;max-width:65ch;text-wrap:pretty}
+.portfolio-home .section{margin-top:clamp(2.5rem,6vw,5rem)}
+.portfolio-home .project-card{transition:transform .18s ease,border-color .18s ease}
+.portfolio-home .project-card:hover{transform:translateY(-3px)}
+.lab-workspace{padding:clamp(1rem,3vw,2rem);border:1px solid var(--border,#7775);border-radius:20px;background:var(--surface,#88808)}
+.lab-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:1.25rem 0}
+.lab-tab{font:inherit;min-height:44px;padding:.65rem 1rem;border:1px solid #8886;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+.lab-tab.selected{background:#a92c42;color:white;border-color:#a92c42}
+.lab-frame-wrap{border:1px solid #8885;border-radius:16px;overflow:hidden;background:#f5f7fa;color:#17212e}
+.lab-frame-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #d9e1e9}
+.lab-frame-head a{color:#8e2035;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.lab-frame{display:block;width:100%;height:clamp(620px,85vh,1100px);border:0}
+.lab-tab:focus-visible,.lab-frame-head a:focus-visible{outline:3px solid #d34c65;outline-offset:3px}
+@media(max-width:700px){.portfolio-home .portfolio-hero{padding:2rem 0}.lab-workspace{padding:10px}.lab-frame{height:850px}.lab-frame-head{padding:10px}}
+@media(prefers-reduced-motion:reduce){.portfolio-home .project-card{transition:none;transform:none}}
