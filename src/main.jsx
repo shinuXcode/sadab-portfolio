@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./styles/themes.css";
 import "./styles/global.css";
+import "./styles/portfolio-polish.css";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

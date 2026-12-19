@@ -3,4 +3,27 @@ import RobotMascot from '../components/RobotMascot';
 import GitHubActivity from '../components/GitHubActivity';
 import { useSiteContent } from '../SiteContentContext';
 import { useSEO } from '../hooks/useSEO';
-export default function Home(){const {content}=useSiteContent();const p=content.profile||{},h=content.homepage||{};useSEO({title:content.seo?.title||`${p.name||'Sadab'} — Developer Portfolio`,description:content.seo?.description||content.settings?.siteDescription||p.tagline||'Developer portfolio and lab.',path:'/'});const featured=(content.projects||[]).filter(x=>x.featured).slice(0,3);return <div className="page"><div className="container"><div className="hero-grid"><div><span className="eyebrow">{h.eyebrow||p.location}</span><h1 className="hero-title">{h.headline||`Hey, I'm ${p.name?.split(' ')[0]||'Sadab'}.`}<br/><span className="accent">{h.subheadline||'building on the web.'}</span></h1><p className="hero-sub">{p.tagline}</p><div className="btn-row"><Link to="/projects" className="btn btn-primary">{h.primaryCta||'See my work'} →</Link><Link to="/lab" className="btn btn-ghost">{h.secondaryCta||'Enter lab'}</Link></div></div><RobotMascot/></div>{h.showAnnouncement&&h.announcement&&<div className="announcement-bar"><span className="pulse-dot"/>{h.announcement}</div>}<div className="section"><div className="section-head"><h2 className="section-title">Quick facts</h2><span className="mono-label">// no cap</span></div><div className="grid-cards">{(content.funFacts||[]).map(f=><div className="card" key={f.id||f.label}><div className="card-icon">{f.icon}</div><h3>{f.value}</h3><p>{f.label}</p></div>)}</div></div><div className="section"><div className="section-head"><h2 className="section-title">Featured builds</h2><Link className="mono-label" to="/projects">View all →</Link></div>{featured.length?<div className="grid-cards">{featured.map(p=><a className="card project-card" key={p.id} href={p.link} target="_blank" rel="noreferrer"><div className="card-icon">{p.icon||'🚀'}</div><h3>{p.title}</h3><p>{p.desc}</p></a>)}</div>:<div className="empty-state"><p>Featured projects will appear here after you fill the CMS.</p></div>}</div><div className="section"><div className="section-head"><h2 className="section-title">Current signal</h2><Link to="/now" className="mono-label">See Now →</Link></div><div className="status-card"><span className="pulse-dot"/><div><strong>{h.availability||'Building, learning, experimenting.'}</strong><p>Finished work goes to Projects. Chaotic work goes to the Lab.</p></div><Link to="/lab" className="btn btn-ghost">Enter Lab →</Link></div></div><GitHubActivity username={p.githubUsername}/></div></div>}
+
+export default function Home() {
+  const { content } = useSiteContent();
+  const p = content.profile || {}, h = content.homepage || {};
+  useSEO({title:content.seo?.title || `${p.name || 'Sadab'} — Developer Portfolio`, description:content.seo?.description || p.tagline || 'Developer portfolio and interactive lab.', path:'/'});
+  const featured = (content.projects || []).filter(x => x.featured).slice(0,3);
+  return <div className="page portfolio-home"><div className="container">
+    <section className="hero-grid portfolio-hero">
+      <div><span className="eyebrow">{h.eyebrow || p.location || 'Developer portfolio'}</span>
+      <h1 className="hero-title">{h.headline || `Hello, I’m ${p.name?.split(' ')[0] || 'Sadab'}.`}<br/><span className="accent">{h.subheadline || 'I build digital experiences.'}</span></h1>
+      <p className="hero-sub">{p.tagline || 'Student developer building practical software and interactive learning tools.'}</p>
+      <div className="btn-row"><Link to="/projects" className="btn btn-primary">{h.primaryCta || 'Explore projects'} →</Link><Link to="/lab" className="btn btn-ghost">{h.secondaryCta || 'Open the lab'} →</Link></div></div>
+      <RobotMascot/>
+    </section>
+    {h.showAnnouncement && h.announcement && <div className="announcement-bar"><span className="pulse-dot"/>{h.announcement}</div>}
+    <section className="section"><div className="section-head"><div><span className="eyebrow">Selected work</span><h2 className="section-title">Featured projects</h2></div><Link className="mono-label" to="/projects">All projects →</Link></div>
+    {featured.length ? <div className="grid-cards">{featured.map(p => <a className="card project-card" key={p.id || p.title} href={p.link && p.link !== '#' ? p.link : '/projects'}><div className="card-icon">{p.icon || '◇'}</div><h3>{p.title}</h3><p>{p.desc}</p></a>)}</div> : <p className="hero-sub">Explore the project archive for current builds.</p>}</section>
+    <section className="section"><div className="section-head"><div><span className="eyebrow">Interactive learning</span><h2 className="section-title">Physics Lab</h2></div></div>
+      <div className="status-card"><div><strong>Explore rolling motion</strong><p>Run interactive physics experiments and explore formulas directly in the lab.</p></div><Link to="/lab" className="btn btn-ghost">Launch lab →</Link></div></section>
+    <section className="section"><div className="section-head"><h2 className="section-title">Currently</h2><Link className="mono-label" to="/now">See updates →</Link></div>
+      <div className="status-card"><span className="pulse-dot"/><div><strong>{h.availability || 'Building, learning and experimenting.'}</strong><p>Explore the latest work and experiments.</p></div></div></section>
+    <GitHubActivity username={p.githubUsername}/>
+  </div></div>;
+}
