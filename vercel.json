@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|lab/rotation\\.html$|lab/rotation\\.js$).*)",
       "destination": "/index.html"
     }
   ],
