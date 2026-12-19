@@ -7,3 +7,5 @@ export const starterProjects=[
 {id:'portfolio',title:'Sadab.dev',desc:'Personal developer portfolio with project showcase, simulations and CMS.',status:'Running',tags:['React','Vite','CMS'],github:'https://github.com/shinuXcode/sadab-portfolio',link:'/',logoText:'SD'}
 ];
 export const starterQuote='Build to understand. Understand to build better.';
+
+export const starterSimulations=[{id:'physics-lab',title:'Sadab Physics Lab',desc:'Interactive physics experiments and formulas.',link:'/lab/crtm.html',type:'simulation',status:'Running',tags:['Physics','JEE','CBSE'],logoText:'PL'},{id:'rolling',title:'Rolling motion',desc:'Explore rolling and rotational mechanics.',link:'/lab/rotation.html',type:'simulation',status:'Running',tags:['Physics','Mechanics'],logoText:'RM'},{id:'formulas',title:'Formula explorer',desc:'Physics topics and formulas.',link:'/lab/physics-topics.html',type:'simulation',status:'Running',tags:['Physics'],logoText:'FE'},{id:'mechanics',title:'Mechanics',desc:'Rotational mechanics experiments.',link:'/lab/mechanics.html',type:'simulation',status:'Running',tags:['Physics','Mechanics'],logoText:'ME'}];
