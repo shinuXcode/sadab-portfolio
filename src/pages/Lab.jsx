@@ -9,7 +9,7 @@ function driveImage(item) {
 
 export default function Lab() {
   const { content } = useSiteContent();
-  const [experiment, setExperiment] = useState('rotation');
+  const [experiment, setExperiment] = useState('crtm');
   const [filter, setFilter] = useState('All');
   const [lightbox, setLightbox] = useState(null);
   useSEO({ title: 'Lab — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/lab' });
@@ -22,16 +22,26 @@ export default function Lab() {
     <span className="eyebrow">Lab / experiments</span>
     <h1 className="hero-title" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>The experimental lab.</h1>
     <p className="hero-sub">Interactive physics, prototypes and ideas in progress. Explore the experiments or browse the project archive.</p>
+    <div className="card lab-hub" style={{ padding: 16 }}>
+    <a className="btn btn-primary" href="/lab/crtm.html">Open Sadab Physics 3D →</a>
+    <details>
+      <summary style={{ cursor: 'pointer', padding: '20px', listStyle: 'none' }}>
+        <span className="eyebrow">Interactive workspace</span>
+        <h2 className="section-title">Sadab Physics Lab</h2>
+        <p className="hero-sub">Explore 3D simulations, mechanics experiments and formula calculators.</p>
+        <strong>Tap to explore all experiments ↓</strong>
+      </summary>
+      <div style={{ padding: '0 20px 20px' }}>
     <div className="filter-row">{filters.map((f) => <button key={f} className={`filter-btn ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>{f}</button>)}</div>
     <section className="section lab-workspace" aria-label="Interactive physics simulations">
       <div className="section-head"><div><span className="eyebrow">Interactive workspace</span><h2 className="section-title">Physics Lab</h2></div></div>
       <p className="hero-sub">Explore motion, forces and formulas directly in the lab. Choose an experiment to begin.</p>
       <div className="lab-tabs" role="group" aria-label="Choose experiment">
-        {[['rotation','Rolling motion'],['physics-topics','Formula explorer'],['mechanics','Mechanics']].map(([id,label]) =>
+        {[['crtm','Sadab Physics · 3D'],['rotation','Rolling motion'],['physics-topics','Formula explorer'],['mechanics','Mechanics']].map(([id,label]) =>
           <button key={id} type="button" className={experiment === id ? 'lab-tab selected' : 'lab-tab'} aria-pressed={experiment === id} onClick={() => setExperiment(id)}>{label}</button>)}
       </div>
       <div className="lab-frame-wrap">
-        <div className="lab-frame-head"><strong>{experiment === 'rotation' ? 'Rolling motion & rotational mechanics' : experiment === 'mechanics' ? 'Mechanics experiments' : 'Physics formula explorer'}</strong>
+        <div className="lab-frame-head"><strong>{experiment === 'crtm' ? 'Sadab Physics · 3D simulation' : experiment === 'rotation' ? 'Rolling motion & rotational mechanics' : experiment === 'mechanics' ? 'Mechanics experiments' : 'Physics formula explorer'}</strong>
           <a href={'/lab/' + experiment + '.html'} target="_blank" rel="noreferrer">Open full screen ↗</a></div>
         <div className="lab-launch" style={{ padding: '24px', display: 'grid', gap: '12px' }}>
           <p>Launch the interactive simulation in its own page. All controls, calculations and animations are available there.</p>
@@ -59,6 +69,9 @@ export default function Lab() {
         </button>;
       })}</div>
     </section>}
+      </div>
+    </details>
+    </div>
   </div>
   {lightbox && <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setLightbox(null)}><div className="lightbox-inner" onClick={e => e.stopPropagation()}><button className="lightbox-close" onClick={() => setLightbox(null)} aria-label="Close">×</button><img src={driveImage(lightbox)} alt={lightbox.alt || lightbox.title || 'Lab image'} style={{ objectFit: lightbox.fit || 'cover', objectPosition: lightbox.position || '50% 50%' }} /><div className="lightbox-caption"><strong>{lightbox.title}</strong>{lightbox.caption && <p>{lightbox.caption}</p>}</div></div></div>}
   </div>;
