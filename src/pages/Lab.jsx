@@ -7,23 +7,24 @@ function driveImage(item) {
   return item.imageUrl || '';
 }
 
-export default function Lab() {
+export default function Lab({archiveOnly=false}) {
   const { content } = useSiteContent();
   const [experiment, setExperiment] = useState('rotation');
   const [filter, setFilter] = useState('All');
   const [lightbox, setLightbox] = useState(null);
-  useSEO({ title: 'Lab — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/lab' });
-  const items = content.lab || [];
+  useSEO({ title: 'Projects & experiments — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/projects' });
+  const items = (content.lab || []).filter(x => x.type !== 'simulation');
   const gallery = Array.isArray(content.labGallery) ? content.labGallery : [];
   const filters = ['All', ...new Set(items.flatMap((x) => x.tags || []))];
   const visible = filter === 'All' ? items : items.filter((x) => (x.tags || []).includes(filter));
 
   return <div className="page"><div className="container">
-    <span className="eyebrow">Lab / experiments</span>
+    {!archiveOnly && <><span className="eyebrow">Lab / experiments</span>
     <h1 className="hero-title" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>The experimental lab.</h1>
     <p className="hero-sub">Interactive physics, prototypes and ideas in progress. Explore the experiments or browse the project archive.</p>
     <div className="filter-row">{filters.map((f) => <button key={f} className={`filter-btn ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>{f}</button>)}</div>
-    <section className="section lab-workspace" aria-label="Interactive physics simulations">
+    </>}
+    {!archiveOnly && <section className="section lab-workspace" aria-label="Interactive physics simulations">
       <div className="section-head"><div><span className="eyebrow">Interactive workspace</span><h2 className="section-title">Physics Lab</h2></div></div>
       <p className="hero-sub">Explore motion, forces and formulas directly in the lab. Choose an experiment to begin.</p>
       <div className="lab-tabs" role="group" aria-label="Choose experiment">
@@ -35,7 +36,9 @@ export default function Lab() {
           <a href={'/lab/' + experiment + '.html'} target="_blank" rel="noreferrer">Open full screen ↗</a></div>
         <iframe key={experiment} title="Interactive physics experiment" src={'/lab/' + experiment + '.html'} loading="lazy" className="lab-frame" />
       </div>
-    </section>
+    </section>}
+    {archiveOnly && <h2 className="section-title">Lab archive</h2>}
+    {archiveOnly && <div className="filter-row">{filters.map(f=><button key={f} className={'filter-btn '+(filter===f?'active':'')} onClick={()=>setFilter(f)}>{f}</button>)}</div>}
     {visible.length ? <div className="grid-cards lab-grid">{visible.map((item, i) => <article className="card lab-card" key={item.id || item.title || i}>
       <div className="lab-status">{item.status || 'IN PROGRESS'}</div>{item.imageUrl && <img className="lab-thumb" src={item.imageUrl} alt="" loading="lazy" decoding="async" />}
       <div className="card-icon">{item.icon || '🧪'}</div><h3>{item.title}</h3><p>{item.desc}</p>
