@@ -34,7 +34,7 @@ export default function Navbar() {
       <div className="navbar-inner">
         <NavLink to="/" className="logo" aria-label="Sadab.dev home">
           <span className="logo-dot" />
-          {(profile.name||"Sadab").split(" ")[0].toLowerCase()}.dev
+          {content.settings?.siteName||"Sadab.dev"}
         </NavLink>
 
         <nav className="nav-links">
