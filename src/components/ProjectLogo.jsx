@@ -12,7 +12,7 @@ function safeSvgSource(value) {
 export function mediaSource(item = {}) {
   const svg = safeSvgSource(item.svgCode || item.svg || '');
   if (svg) return svg;
-  return item.image || item.coverImage || item.logo || item.imageUrl || (item.driveFileId ? '/api/gallery/image?fileId=' + encodeURIComponent(item.driveFileId) : '');
+  return item.image || item.logo || item.imageUrl || (item.driveFileId ? '/api/gallery/image?fileId=' + encodeURIComponent(item.driveFileId) : '') || item.coverImage || (item.coverDriveFileId ? '/api/gallery/image?fileId=' + encodeURIComponent(item.coverDriveFileId) : '');
 }
 export default function ProjectLogo({ item = {}, className = '', alt }) {
   const src = mediaSource(item);
