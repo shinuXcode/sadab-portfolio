@@ -1,3 +1,4 @@
+import ProjectLogo from '../components/ProjectLogo';
 import { useState } from 'react';
 import { useSiteContent } from '../SiteContentContext';
 import { useSEO } from '../hooks/useSEO';
@@ -40,8 +41,8 @@ export default function Lab({archiveOnly=false}) {
     {archiveOnly && <h2 className="section-title">Lab archive</h2>}
     {archiveOnly && <div className="filter-row">{filters.map(f=><button key={f} className={'filter-btn '+(filter===f?'active':'')} onClick={()=>setFilter(f)}>{f}</button>)}</div>}
     {visible.length ? <div className="grid-cards lab-grid">{visible.map((item, i) => <article className="card lab-card" key={item.id || item.title || i}>
-      <div className="lab-status">{item.status || 'IN PROGRESS'}</div>{item.imageUrl && <img className="lab-thumb" src={item.imageUrl} alt="" loading="lazy" decoding="async" />}
-      <div className="card-icon">{item.icon || '🧪'}</div><h3>{item.title}</h3><p>{item.desc}</p>
+      <div className="lab-status">{item.status || 'IN PROGRESS'}</div><ProjectLogo item={item}/>
+      <h3>{item.title}</h3><p>{item.desc}</p>
       <div className="tag-row">{(item.tags || []).map((t) => <span className="tag" key={t}>{t}</span>)}</div>
       {item.link && item.link !== '#' && <a className="btn btn-ghost lab-link" href={item.link} target="_blank" rel="noreferrer">Open experiment ↗</a>}
     </article>)}</div> : <div className="empty-state"><div className="card-icon">🧪</div><h3>The lab is empty.</h3><p>Add unfinished projects from the private Control Room.</p></div>}
