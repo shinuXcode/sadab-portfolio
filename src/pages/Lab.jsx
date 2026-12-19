@@ -45,7 +45,7 @@ export default function Lab({ archiveOnly = false }) {
     {archiveOnly && <div className="filter-row">{filters.map(tag => <button key={tag} className={'filter-btn ' + (filter === tag ? 'active' : '')} onClick={() => setFilter(tag)}>{tag}</button>)}</div>}
     {visible.length ? <div className="grid-cards lab-grid">{visible.map((item, index) => <article className="card lab-card" key={item.id || item.title || index}>
       <div className="lab-status">{item.status || 'IN PROGRESS'}</div>
-      {(item.coverImage || item.coverSvgCode) && <img className="project-cover" src={mediaSource({ image: item.coverImage, svgCode: item.coverSvgCode })} alt={item.coverImageAlt || item.title || 'Experiment cover'} loading="lazy" decoding="async"/>}
+      {(item.coverImage || item.coverSvgCode) && <img className="project-cover" src={mediaSource({ image: item.coverImage, svgCode: item.coverSvgCode, driveFileId: item.coverDriveFileId })} alt={item.coverImageAlt || item.title || 'Experiment cover'} loading="lazy" decoding="async"/>}
       <ProjectLogo item={item}/><h3>{item.title}</h3><p>{item.desc}</p>
       <div className="tag-row">{(item.tags || []).map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
       {item.link && item.link !== '#' && item.showLiveButton !== false && <a className="btn btn-ghost lab-link" href={item.link} target="_blank" rel="noreferrer">Open experiment ↗</a>}
