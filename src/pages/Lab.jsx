@@ -9,6 +9,7 @@ function driveImage(item) {
 
 export default function Lab() {
   const { content } = useSiteContent();
+  const [experiment, setExperiment] = useState('rotation');
   const [filter, setFilter] = useState('All');
   const [lightbox, setLightbox] = useState(null);
   useSEO({ title: 'Lab — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/lab' });
@@ -19,10 +20,22 @@ export default function Lab() {
 
   return <div className="page"><div className="container">
     <span className="eyebrow">Lab / experiments</span>
-    <h1 className="hero-title" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>Half-built. Still interesting.</h1>
-    <p className="hero-sub">A place for prototypes, abandoned ideas, experiments and projects that are not ready to pretend they're finished.</p>
+    <h1 className="hero-title" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)' }}>The experimental lab.</h1>
+    <p className="hero-sub">Interactive physics, prototypes and ideas in progress. Explore the experiments or browse the project archive.</p>
     <div className="filter-row">{filters.map((f) => <button key={f} className={`filter-btn ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>{f}</button>)}</div>
-    <section className="section" aria-label="Interactive physics simulations" style={{background:"#f5f7fa",color:"#17212e",padding:16,borderRadius:16}}><div className="section-head"><div><span className="eyebrow">Interactive physics</span><h2 className="section-title">Physics Lab</h2></div></div><article style={{background:"white",color:"#17212e"}} className="card lab-card"><h3>Rolling motion & rotational mechanics</h3><p>Explore velocity, angular velocity, moment of inertia, kinetic energy and angular momentum with live calculations. Created by Mohammad Sadab.</p><div className="tag-row"><span className="tag">JEE Main</span><span className="tag">JEE Advanced</span><span className="tag">NEET</span></div><a className="btn btn-ghost lab-link" href="/lab/rotation.html">Open 3D friction lab →</a></article><article style={{background:"white",color:"#17212e"}} className="card lab-card"><h3>Physics formula explorer</h3><p>Mechanics, thermal physics, electricity, optics and modern physics. JEE, NEET and CBSE models.</p><a className="btn btn-ghost lab-link" href="/lab/physics-topics.html">Explore formulas →</a></article><article style={{background:"white",color:"#17212e"}} className="card lab-card"><h3>Mechanics experiments</h3><a className="btn btn-ghost lab-link" href="/lab/mechanics.html">Open experiments →</a></article></section>
+    <section className="section lab-workspace" aria-label="Interactive physics simulations">
+      <div className="section-head"><div><span className="eyebrow">Interactive workspace</span><h2 className="section-title">Physics Lab</h2></div></div>
+      <p className="hero-sub">Explore motion, forces and formulas directly in the lab. Choose an experiment to begin.</p>
+      <div className="lab-tabs" role="group" aria-label="Choose experiment">
+        {[['rotation','Rolling motion'],['physics-topics','Formula explorer'],['mechanics','Mechanics']].map(([id,label]) =>
+          <button key={id} type="button" className={experiment === id ? 'lab-tab selected' : 'lab-tab'} aria-pressed={experiment === id} onClick={() => setExperiment(id)}>{label}</button>)}
+      </div>
+      <div className="lab-frame-wrap">
+        <div className="lab-frame-head"><strong>{experiment === 'rotation' ? 'Rolling motion & rotational mechanics' : experiment === 'mechanics' ? 'Mechanics experiments' : 'Physics formula explorer'}</strong>
+          <a href={'/lab/' + experiment + '.html'} target="_blank" rel="noreferrer">Open full screen ↗</a></div>
+        <iframe key={experiment} title="Interactive physics experiment" src={'/lab/' + experiment + '.html'} loading="lazy" className="lab-frame" />
+      </div>
+    </section>
     {visible.length ? <div className="grid-cards lab-grid">{visible.map((item, i) => <article className="card lab-card" key={item.id || item.title || i}>
       <div className="lab-status">{item.status || 'IN PROGRESS'}</div>{item.imageUrl && <img className="lab-thumb" src={item.imageUrl} alt="" loading="lazy" decoding="async" />}
       <div className="card-icon">{item.icon || '🧪'}</div><h3>{item.title}</h3><p>{item.desc}</p>
