@@ -7,8 +7,7 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/projects", label: "Projects" },
-  { to: "/skills", label: "Skills" },
-  { to: "/lab", label: "Lab" },
+  { to: "/simulations", label: "Simulations" },
   { to: "/gallery", label: "Gallery" },
   { to: "/now", label: "Now" },
   { to: "/contact", label: "Contact" },
@@ -35,7 +34,7 @@ export default function Navbar() {
       <div className="navbar-inner">
         <div className="logo">
           <span className="logo-dot" />
-          {profile.name.split(" ")[0].toLowerCase()}.dev
+          {(profile.name||"Sadab").split(" ")[0].toLowerCase()}.dev
         </div>
 
         <nav className="nav-links">
