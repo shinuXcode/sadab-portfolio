@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|lab/rotation\\.html$|lab/rotation\\.js$|lab/crtm\\.html$|lab/mechanics\\.html$|lab/mechanics\\.js$).*)",
+      "source": "/((?!api/|lab/rotation\\.html$|lab/rotation\\.js$|lab/crtm\\.html$|lab/mechanics\\.html$|lab/mechanics\\.js$|lab/physics-topics\\.html$|lab/physics-topics\\.js$).*)",
       "destination": "/index.html"
     }
   ],
