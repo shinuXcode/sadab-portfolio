@@ -13,7 +13,7 @@ export default function Lab({archiveOnly=false}) {
   const [filter, setFilter] = useState('All');
   const [lightbox, setLightbox] = useState(null);
   useSEO({ title: 'Lab — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/lab' });
-  const items = content.lab || [];
+  const items = (content.lab || []).filter(x => x.type !== 'simulation');
   const gallery = Array.isArray(content.labGallery) ? content.labGallery : [];
   const filters = ['All', ...new Set(items.flatMap((x) => x.tags || []))];
   const visible = filter === 'All' ? items : items.filter((x) => (x.tags || []).includes(filter));
