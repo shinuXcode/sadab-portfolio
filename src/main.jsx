@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import "./styles/themes.css";
 import "./styles/global.css";
 import "./styles/portfolio-polish.css";
+import "./styles/portfolio-cms.css";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

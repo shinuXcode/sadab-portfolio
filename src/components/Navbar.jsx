@@ -4,7 +4,7 @@ import { useTheme, THEMES } from "../ThemeContext";
 import { useSiteContent } from "../SiteContentContext";
 
 const links = [
-  { to: "/", label: "Home" },
+  
   { to: "/about", label: "About" },
   { to: "/projects", label: "Projects" },
   { to: "/simulations", label: "Simulations" },
@@ -32,10 +32,10 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <div className="logo">
+        <NavLink to="/" className="logo" aria-label="Sadab.dev home">
           <span className="logo-dot" />
-          {(profile.name||"Sadab").split(" ")[0].toLowerCase()}.dev
-        </div>
+          {content.settings?.siteName||"Sadab.dev"}
+        </NavLink>
 
         <nav className="nav-links">
           {links.map((l) => (
@@ -51,7 +51,7 @@ export default function Navbar() {
               <span className="theme-swatch" />
               Theme
             </button>
-            {open && <div className="theme-panel">{THEMES.map((t) => <button key={t.id} className={"theme-opt" + (theme === t.id ? " active" : "")} onClick={() => { setTheme(t.id); setOpen(false); }}><span className="dot" style={{ background: t.dot }} />{t.label}</button>)}</div>}
+            {open && <div className="theme-panel"><button className="theme-opt" onClick={()=>{setTheme("system");setOpen(false)}}>System {theme==="system"?"✓":""}</button>{THEMES.map((t) => <button key={t.id} className={"theme-opt" + (theme === t.id ? " active" : "")} onClick={() => { setTheme(t.id); setOpen(false); }}><span className="dot" style={{ background: t.dot }} />{t.label}</button>)}</div>}
           </div>
           <button className="theme-btn mobile-toggle" onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu">{mobileOpen ? "✕" : "☰"}</button>
         </div>

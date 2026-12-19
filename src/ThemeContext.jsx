@@ -21,25 +21,15 @@ const ThemeCtx = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem("portfolio-theme") || "neon-cyber";
-    } catch {
-      return "neon-cyber";
-    }
+    try { return localStorage.getItem("portfolio-theme") || "system"; } catch { return "system"; }
   });
-
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem("portfolio-theme", theme);
-    } catch {
-      /* private-browsing fallback: theme just won't persist */
-    }
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => document.documentElement.setAttribute("data-theme", theme === "system" ? (media.matches ? "midnight-mono" : "paper-mono") : theme);
+    apply(); media.addEventListener("change", apply);
+    try { localStorage.setItem("portfolio-theme", theme); } catch {}
+    return () => media.removeEventListener("change", apply);
   }, [theme]);
-
   return <ThemeCtx.Provider value={{ theme, setTheme }}>{children}</ThemeCtx.Provider>;
 }
-
-export function useTheme() {
-  return useContext(ThemeCtx);
-}
+export function useTheme() { return useContext(ThemeCtx); }
