@@ -14,7 +14,7 @@ export default function Home() {
     <section className="hero-grid portfolio-hero">
       <div><span className="eyebrow">{h.eyebrow || p.location || 'Developer portfolio'}</span>
       <h1 className="hero-title">{h.headline || `Hello, I’m ${p.name?.split(' ')[0] || 'Sadab'}.`}<br/><span className="accent">{h.subheadline || 'I build digital experiences.'}</span></h1>
-      <p className="hero-sub">{p.tagline || 'Student developer building practical software and interactive learning tools.'}</p>
+      <p className="hero-sub">{content.copy?.homeIntro||p.tagline||'Student developer building practical software and interactive learning tools.'}</p>
       <div className="btn-row"><Link to="/projects" className="btn btn-primary">{h.primaryCta || 'Explore projects'} →</Link><Link to="/simulations" className="btn btn-ghost">{h.secondaryCta || 'Explore simulations'} →</Link></div></div>
       <RobotMascot/>
     </section>
