@@ -1,0 +1,9 @@
+export const starterProjects=[
+{id:'snotee',title:'Snotee',desc:'Offline-first handwriting, note-taking and PDF annotation workspace with optional user-owned cloud storage.',status:'Running',tags:['Flutter','Notes','PDF'],github:'https://github.com/shinuXcode/Snote',link:'https://snotee.vercel.app',featured:true,features:['Handwriting and PDF annotation','Local-first notes and backup','Optional BYOC sync'],logoText:'SN'},
+{id:'sbill',title:'SBILL',desc:'Offline-first billing and inventory management for retail shops, with invoices and payment tracking.',status:'Running',tags:['Flutter','SQLite','Billing'],github:'https://github.com/shinuXcode/shop-inventory-app',featured:true,features:['Inventory and billing','Invoice generation','Cash and UPI workflows'],logoText:'SB'},
+{id:'pmt',title:'Piyare Mobile Telecom',desc:'Mobile retail storefront and management system for products, orders and repair tracking.',status:'Running',tags:['Web','Retail','Management'],github:'https://github.com/piyareBackend/Shop-pmt',link:'https://shop-pmt.vercel.app',featured:true,features:['Customer storefront','Repair tracking','Admin management'],logoText:'PM'},
+{id:'reader',title:'Reader',desc:'Offline-first cross-platform ebook reader with customizable reading experience.',status:'Running',tags:['Reading','Ebooks'],github:'https://github.com/shinuXcode/Reader',logoText:'R'},
+{id:'physics',title:'Sadab Physics Lab',desc:'Interactive physics experiments and formula exploration for JEE, NEET and CBSE learners.',status:'Running',tags:['Physics','Simulation'],link:'/lab/crtm.html',logoText:'PL'},
+{id:'portfolio',title:'Sadab.dev',desc:'Personal developer portfolio with project showcase, simulations and CMS.',status:'Running',tags:['React','Vite','CMS'],github:'https://github.com/shinuXcode/sadab-portfolio',link:'/',logoText:'SD'}
+];
+export const starterQuote='Build to understand. Understand to build better.';
