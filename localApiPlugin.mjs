@@ -3,7 +3,7 @@ import path from 'node:path';
 import { loadEnv } from 'vite';
 
 const routes = {
-  '/api/content': './api/content.mjs',
+  '/api/content': './api/content.mjs', '/api/ai-guide': './api/ai-guide.mjs',
   '/api/admin/login': './api/admin/login.mjs', '/api/admin/me': './api/admin/me.mjs', '/api/admin/content': './api/admin/content.mjs',
   '/api/admin/status': './api/admin/status.mjs', '/api/admin/logout': './api/admin/logout.mjs', '/api/admin/forgot': './api/admin/forgot.mjs',
   '/api/admin/reset': './api/admin/reset.mjs', '/api/admin/change-password': './api/admin/change-password.mjs',
