@@ -28,7 +28,7 @@ const topics=[
 ['Physical pendulum','T = 2π√(I/Mgd)',[['I about pivot',2],['M (kg)',2],['g (m/s²)',9.8],['d (m)',0.5]],(i,m,g,d)=>2*Math.PI*Math.sqrt(i/(m*g*d)),'T (s)','Small oscillations; positive denominator'],
 ['Pulley acceleration','a = (m₂−m₁)g/(m₁+m₂+I/R²)',[['m₁ (kg)',2],['m₂ (kg)',4],['I (kg·m²)',1],['R (m)',1],['g (m/s²)',9.8]],(a,b,i,r,g)=>(b-a)*g/(a+b+i/(r*r)),'a (m/s²)','Atwood machine; massless string, no slip, frictionless axle'],
 ['Impulse angular momentum','ΔL = τΔt',[['τ (N·m)',10],['Δt (s)',2]],(t,d)=>t*d,'ΔL (kg·m²/s)','Constant net torque'],
-['Static balance','τnet = F₁d₁ − F₂d₂',[['F₁ (N)',10],['d₁ (m)',2],['F₂ (N)',20],['d₂ (m)',1]],(a,b,c,d)=>a*b-c*d,'Net torque (N·m)','Opposing moments; zero torque alone does not ensure force balance']
+['Static balance','τnet = F₁d₁ − F₂d₂',[['F₁ (N)',10],['d₁ (m)',2],['F₂ (N)',20],['d₂ (m)',1]],(a,b,c,d)=>a*b-c*d,'Net torque (N·m)','Opposing moments; zero torque alone does not ensure force balance'],
 
 ['Angular frequency','ω = 2πf',[['f (Hz)',2]],f=>2*Math.PI*f,'ω (rad/s)','Uniform circular motion'],
 ['Period','T = 1/f',[['f (Hz)',2]],f=>1/f,'T (s)','Frequency must be positive'],
