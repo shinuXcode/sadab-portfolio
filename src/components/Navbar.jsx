@@ -34,6 +34,7 @@ export default function Navbar() {
       {open && <div className="theme-panel"><button className="theme-opt" onClick={() => {setTheme("system");setOpen(false)}}>System {theme === "system" ? "✓" : ""}</button>{THEMES.map(item => <button key={item.id} className={"theme-opt" + (theme === item.id ? " active" : "")} onClick={() => {setTheme(item.id);setOpen(false)}}><span className="dot" style={{background:item.dot}}/>{item.label}</button>)}</div>}
     </div>}
     <button className="theme-btn mobile-toggle" onClick={() => setMobileOpen(value => !value)} aria-label="Toggle menu" aria-expanded={mobileOpen}>{mobileOpen ? "×" : "☰"}</button></div>
+  </div>
     {mobileOpen && <nav className="nav-links mobile-nav">{visibleLinks.map(link => <NavLink key={link.to} to={link.to} onClick={() => setMobileOpen(false)} className={({isActive}) => "nav-link" + (isActive ? " active" : "")}>{link.label}</NavLink>)}</nav>}
   </header>;
 }
