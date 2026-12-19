@@ -14,17 +14,32 @@ const LOCAL_FILE = path.resolve(process.cwd(), '.local-cms', 'cms.json');
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function localMode() { return process.env.CMS_STORAGE === 'local' || process.env.NODE_ENV === 'development'; }
 
-function mergeContent(value = {}) {
+function mergeProjectCatalog(existing = [], defaults = []) {
+  const usable = existing.filter(item => !/^Project (One|Two|Three|Four)$/i.test(item.title || ''));
+  const byId = new Map(usable.map(item => [item.id || item.title, item]));
+  for (const item of defaults) {
+    const current = byId.get(item.id) || usable.find(x => x.title === item.title || (item.github && x.github === item.github));
+    if (current) Object.assign(current, { ...item, ...current, id: current.id || item.id });
+    else usable.push(clone(item));
+  }
+  return usable;
+}
+
+function mergeContent(value = {}, { migrateCatalog = false } = {}) {
+  const catalogVersion = Number(value.projectCatalogVersion || 0);
+  const projects = Array.isArray(value.projects) ? value.projects : clone(defaultContent.projects);
   return {
     ...clone(defaultContent), ...value,
     profile: { ...clone(defaultContent.profile), ...(value.profile || {}) },
-    settings: { ...clone(defaultContent.settings), ...(value.settings || {}) },
+    settings: { ...clone(defaultContent.settings), ...(value.settings || {}), features: { ...clone(defaultContent.settings.features || {}), ...(value.settings?.features || {}), pages: { ...(defaultContent.settings.features?.pages || {}), ...(value.settings?.features?.pages || {}) }, home: { ...(defaultContent.settings.features?.home || {}), ...(value.settings?.features?.home || {}) }, projects: { ...(defaultContent.settings.features?.projects || {}), ...(value.settings?.features?.projects || {}) }, simulations: { ...(defaultContent.settings.features?.simulations || {}), ...(value.settings?.features?.simulations || {}) }, interface: { ...(defaultContent.settings.features?.interface || {}), ...(value.settings?.features?.interface || {}) } } },
     homepage: { ...clone(defaultContent.homepage), ...(value.homepage || {}) },
+    copy: { ...clone(defaultContent.copy), ...(value.copy || {}) },
     seo: { ...clone(defaultContent.seo), ...(value.seo || {}) },
     now: { ...clone(defaultContent.now), ...(value.now || {}) },
     analytics: { ...clone(defaultContent.analytics), ...(value.analytics || {}) },
     socials: Array.isArray(value.socials) ? value.socials : clone(defaultContent.socials),
-    projects: Array.isArray(value.projects) ? value.projects : clone(defaultContent.projects),
+    projects: migrateCatalog && catalogVersion < 2 ? mergeProjectCatalog(projects, defaultContent.projects) : projects,
+    projectCatalogVersion: migrateCatalog && catalogVersion < 2 ? 2 : catalogVersion,
     skills: Array.isArray(value.skills) ? value.skills : clone(defaultContent.skills),
     funFacts: Array.isArray(value.funFacts) ? value.funFacts : clone(defaultContent.funFacts),
     lab: Array.isArray(value.lab) ? value.lab : clone(defaultContent.lab),
@@ -43,7 +58,7 @@ function freshDocument() {
 function normalizeDocument(raw) {
   if (!raw || typeof raw !== 'object') return freshDocument();
   if (raw.published && raw.draft) return {
-    version: 4, published: mergeContent(raw.published), draft: mergeContent(raw.draft),
+    version: 4, published: mergeContent(raw.published), draft: mergeContent(raw.draft, { migrateCatalog: true }),
     backups: Array.isArray(raw.backups) ? raw.backups.slice(0, MAX_BACKUPS) : [],
     activity: Array.isArray(raw.activity) ? raw.activity.slice(0, MAX_ACTIVITY) : [],
     admin: raw.admin || {},
@@ -92,7 +107,7 @@ function id() { return `${Date.now().toString(36)}-${Math.random().toString(36).
 function audit(doc, action, detail='') { doc.activity.unshift({id:id(),action,detail,at:new Date().toISOString()}); doc.activity=doc.activity.slice(0,MAX_ACTIVITY); }
 function makeBackup(content,label) { const snapshot=clone(content); return {id:id(),createdAt:new Date().toISOString(),label,size:JSON.stringify(snapshot).length,content:snapshot}; }
 
-export async function saveDraft(content, detail='Draft saved') { const doc=await readDocument(true); doc.draft=mergeContent(content); doc.revisions.unshift({id:id(),at:new Date().toISOString(),label:'Draft saved',content:clone(doc.draft)}); doc.revisions=doc.revisions.slice(0,30); audit(doc,'SAVE_DRAFT',detail); return writeDocument(doc); }
+export async function saveDraft(content, detail='Draft saved') { const doc=await readDocument(true); doc.draft=mergeContent(content, { migrateCatalog: false }); doc.revisions.unshift({id:id(),at:new Date().toISOString(),label:'Draft saved',content:clone(doc.draft)}); doc.revisions=doc.revisions.slice(0,30); audit(doc,'SAVE_DRAFT',detail); return writeDocument(doc); }
 export async function publishDraft(detail='Draft published') { const doc=await readDocument(true); doc.backups.unshift(makeBackup(doc.published,'Before publish')); doc.backups=doc.backups.slice(0,MAX_BACKUPS); doc.published=clone(doc.draft); doc.scheduled=[]; audit(doc,'PUBLISH',detail); return writeDocument(doc); }
 export async function createBackup(label='Manual backup') { const doc=await readDocument(true); doc.backups.unshift(makeBackup(doc.draft,label)); doc.backups=doc.backups.slice(0,MAX_BACKUPS); audit(doc,'BACKUP',label); await writeDocument(doc); return doc.backups[0]; }
 export async function restoreBackup(idValue,mode='draft') { const doc=await readDocument(true); const backup=doc.backups.find(x=>x.id===idValue); if(!backup)throw new Error('Backup not found'); if(mode==='published'){doc.backups.unshift(makeBackup(doc.published,'Before live restore'));doc.backups=doc.backups.slice(0,MAX_BACKUPS);doc.published=mergeContent(backup.content)}else doc.draft=mergeContent(backup.content); audit(doc,'RESTORE',`${mode} restored from ${backup.label}`); return writeDocument(doc); }
