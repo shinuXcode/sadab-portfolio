@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>oPhysics 3D • CRTM Lab (JEE Main &amp; Adv)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100vw; height: 100vh;
+      overflow: hidden;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Clean academic sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+      transition: transform 0.1s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    input[type="range"]:disabled { opacity: 0.4; cursor: not-allowed; }
+    input[type="range"].sl-orange::-webkit-slider-thumb { background: #ea580c; }
+    input[type="range"].sl-amber::-webkit-slider-thumb { background: #d97706; }
+    input[type="range"].sl-rose::-webkit-slider-thumb { background: #e11d48; }
+    input[type="range"].sl-indigo::-webkit-slider-thumb { background: #4f46e5; }
+
+    /* Thin scrollbar for right/left panels only if needed on small heights */
+    .thin-scroll::-webkit-scrollbar { width: 4px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    /* Active mode tab */
+    .mode-active {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #2563eb !important;
+    }
+
+    /* Projected 3D floating vector labels */
+    .vec-badge {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid currentColor;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden select-none bg-[#f8fafc] text-slate-900">
+
+  <!-- Locked 12.1-inch App Shell: Top Bar + 3 Columns -->
+  <div class="h-screen w-screen grid grid-rows-[46px_minmax(0,1fr)] overflow-hidden">
+
+    <!-- SLIM TOP HEADER BAR -->
+    <header class="bg-white border-b border-slate-300 px-3 flex items-center justify-between gap-2 z-20 shadow-sm">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="w-7 h-7 rounded-md bg-blue-600 flex items-center justify-center shadow-sm">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-[13px] font-bold tracking-tight text-slate-900">oPhysics 3D <span class="text-blue-600">• CRTM Lab</span></div>
+          <div class="text-[9.5px] font-medium text-slate-500">JEE Main &amp; Adv &nbsp;|&nbsp; g = 9.8 m/s²</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Regime Status Banner -->
+      <div id="regime-banner" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10.5px] font-bold mono bg-emerald-50 border-emerald-400 text-emerald-800 whitespace-nowrap">
+        <span id="regime-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="regime-text">PURE ROLLING: v = Rω (v_contact = 0)</span>
+      </div>
+
+      <!-- Mode Tabs + Playback -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-md border border-slate-200">
+          <button data-mode="horizontal" class="mode-btn mode-active px-2 py-1 rounded text-[10.5px] font-semibold text-slate-700 hover:bg-white transition">Horizontal Surface</button>
+          <button data-mode="incline" class="mode-btn px-2 py-1 rounded text-[10.5px] font-semibold text-slate-700 hover:bg-white transition">Inclined Plane</button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button id="btn-play" class="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-[10.5px] font-semibold transition">Pause</button>
+          <button id="btn-step" class="px-2 py-1 rounded-md bg-white hover:bg-slate-100 border border-slate-300 text-[10.5px] font-semibold text-slate-700 transition" title="Step +0.02s">+0.02s</button>
+          <button id="btn-reset" class="px-2 py-1 rounded-md bg-white hover:bg-slate-100 border border-slate-300 text-[10.5px] font-semibold text-slate-700 transition">Reset</button>
+        </div>
+
+        <div class="flex items-center bg-slate-100 border border-slate-200 rounded-md p-0.5">
+          <button data-spd="0.25" class="spd-btn px-1.5 py-0.5 rounded text-[9.5px] mono text-slate-600 hover:bg-white">0.25x</button>
+          <button data-spd="0.5" class="spd-btn px-1.5 py-0.5 rounded text-[9.5px] mono text-slate-600 hover:bg-white">0.5x</button>
+          <button data-spd="1" class="spd-btn px-1.5 py-0.5 rounded text-[9.5px] mono bg-white text-blue-700 font-bold shadow-sm">1x</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-COLUMN WORKSPACE -->
+    <div class="grid grid-cols-[260px_minmax(0,1fr)_340px] h-full min-h-0 overflow-hidden">
+
+      <!-- LEFT PANEL: CONTROLS (~260px) -->
+      <aside class="bg-white border-r border-slate-300 p-2.5 flex flex-col gap-2 overflow-y-auto thin-scroll min-h-0">
+        <!-- Rigid Body Selector -->
+        <section class="space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Rigid Body</span>
+            <span id="badge-k2r2" class="text-[9.5px] mono font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">k²/R² = 0.50</span>
+          </div>
+          <select id="sel-body" class="w-full rounded border border-slate-300 bg-slate-50 text-[11px] font-medium text-slate-800 px-2 py-1 focus:outline-none focus:border-blue-500">
+            <option value="solid_sphere">Solid Sphere (I = 2/5 MR²)</option>
+            <option value="hollow_sphere">Hollow Sphere (I = 2/3 MR²)</option>
+            <option value="disc" selected>Solid Cylinder / Disc (I = 1/2 MR²)</option>
+            <option value="ring">Thin Ring / Hollow Cyl. (I = MR²)</option>
+          </select>
+        </section>
+
+        <!-- Quick Presets -->
+        <section class="space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Quick Presets</div>
+          <div class="grid grid-cols-2 gap-1">
+            <button data-preset="pure" class="preset-btn px-1.5 py-1 rounded border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-[9.5px] font-semibold text-emerald-800 text-left">Pure Rolling</button>
+            <button data-preset="skid" class="preset-btn px-1.5 py-1 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[9.5px] font-semibold text-amber-800 text-left">Skidding (v&gt;Rω)</button>
+            <button data-preset="backspin" class="preset-btn px-1.5 py-1 rounded border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-[9.5px] font-semibold text-indigo-800 text-left">Backspin (v&lt;Rω)</button>
+            <button data-preset="pulltop" class="preset-btn px-1.5 py-1 rounded border border-rose-300 bg-rose-50 hover:bg-rose-100 text-[9.5px] font-semibold text-rose-800 text-left">Pull F at h=R</button>
+          </div>
+        </section>
+
+        <hr class="border-slate-200" />
+
+        <!-- Sliders -->
+        <section class="space-y-1.5 text-[10.5px]">
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Mass M</span><span id="val-m" class="mono font-semibold text-slate-900">2.0 kg</span></div>
+            <input id="sl-m" type="range" min="1" max="10" step="0.5" value="2.0" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Radius R</span><span id="val-r" class="mono font-semibold text-slate-900">0.70 m</span></div>
+            <input id="sl-r" type="range" min="0.3" max="1.2" step="0.05" value="0.70" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Initial v_cm</span><span id="val-v0" class="mono font-semibold text-blue-700">3.5 m/s</span></div>
+            <input id="sl-v0" type="range" min="-8" max="12" step="0.1" value="3.5" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Initial ω</span><span id="val-w0" class="mono font-semibold text-orange-600">5.0 rad/s</span></div>
+            <input id="sl-w0" type="range" min="-15" max="20" step="0.2" value="5.0" class="sl-orange" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Incline Angle θ</span><span id="val-ang" class="mono font-semibold text-indigo-700">0°</span></div>
+            <input id="sl-ang" type="range" min="0" max="45" step="1" value="20" class="sl-indigo" disabled />
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Static Friction μ_s</span><span id="val-mus" class="mono font-semibold text-amber-700">0.40</span></div>
+            <input id="sl-mus" type="range" min="0" max="1.0" step="0.02" value="0.40" class="sl-amber" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-600 font-medium">Kinetic Friction μ_k (≤μ_s)</span><span id="val-muk" class="mono font-semibold text-orange-700">0.30</span></div>
+            <input id="sl-muk" type="range" min="0" max="0.8" step="0.02" value="0.30" class="sl-amber" />
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-700 font-medium">External Force F</span><span id="val-fext" class="mono font-semibold text-rose-700">0.0 N</span></div>
+            <input id="sl-fext" type="range" min="-30" max="30" step="0.5" value="0" class="sl-rose" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span class="text-slate-700 font-medium">Height above CM (h/R)</span><span id="val-hr" class="mono font-semibold text-rose-700">0.00 R</span></div>
+            <input id="sl-hr" type="range" min="-1" max="1" step="0.05" value="0" class="sl-rose" />
+            <div class="flex justify-between text-[8.5px] text-slate-400"><span>-R (bottom)</span><span>0 (CM)</span><span>+R (top)</span></div>
+          </div>
+        </section>
+
+        <hr class="border-slate-200" />
+
+        <!-- Vector & Visual Toggles -->
+        <section class="space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Visual Overlays</div>
+          <div class="grid grid-cols-2 gap-1 text-[10px] font-medium text-slate-700">
+            <label class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded px-1.5 py-1 cursor-pointer"><input id="chk-vel" type="checkbox" checked class="accent-blue-600 w-3 h-3"/>Velocity Vec</label>
+            <label class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded px-1.5 py-1 cursor-pointer"><input id="chk-frc" type="checkbox" checked class="accent-rose-600 w-3 h-3"/>Force Vec</label>
+            <label class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded px-1.5 py-1 cursor-pointer"><input id="chk-cyc" type="checkbox" checked class="accent-cyan-500 w-3 h-3"/>Cycloid Trail</label>
+            <label class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded px-1.5 py-1 cursor-pointer"><input id="chk-iaor" type="checkbox" checked class="accent-orange-500 w-3 h-3"/>IAOR Marker</label>
+          </div>
+        </section>
+      </aside>
+
+      <!-- CENTER MAIN STAGE (65% 3D / 35% Graph + Energy) -->
+      <main class="flex flex-col h-full min-h-0 overflow-hidden bg-[#f8fafc]">
+        <!-- Top 65%: Interactive 3D Three.js Viewport -->
+        <div id="viewport-wrap" class="relative flex-[65] w-full min-h-0 overflow-hidden border-b border-slate-300 bg-[#f8fafc]">
+          <div id="canvas-3d" class="absolute inset-0 w-full h-full"></div>
+          <div id="labels-3d" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="absolute bottom-2 left-2 pointer-events-none bg-white/90 border border-slate-300 rounded px-2 py-0.5 text-[10px] mono text-slate-700 shadow-sm">
+            t = <span id="vp-t">0.00</span>s &nbsp;|&nbsp; x = <span id="vp-x">-8.00</span>m &nbsp;|&nbsp; drag to orbit • scroll to zoom
+          </div>
+        </div>
+
+        <!-- Bottom 35%: Synchronized Live Chart + Energy & Loss Meter -->
+        <div class="flex-[35] grid grid-cols-[1.35fr_1fr] gap-2 p-2 min-h-0 overflow-hidden bg-slate-100">
+          <!-- Left: Real-time v_cm, Rω, v_contact Chart -->
+          <div class="bg-white border border-slate-300 rounded-md p-2 flex flex-col min-h-0">
+            <div class="flex items-center justify-between text-[10px] font-semibold mb-1 shrink-0">
+              <span class="uppercase tracking-wider text-slate-700">Live Velocities vs Time t</span>
+              <span class="mono flex items-center gap-2">
+                <span class="text-blue-600">― v_cm</span>
+                <span class="text-orange-500">― Rω</span>
+                <span class="text-rose-600">┄ v_contact</span>
+              </span>
+            </div>
+            <div class="relative flex-1 min-h-0">
+              <canvas id="canvas-chart" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Live Energy & Heat Loss Meter -->
+          <div class="bg-white border border-slate-300 rounded-md p-2 flex flex-col justify-between min-h-0">
+            <div class="flex items-center justify-between text-[10px] font-semibold shrink-0">
+              <span class="uppercase tracking-wider text-slate-700">Energy &amp; Heat Loss</span>
+              <span class="mono text-slate-500">Σ = <span id="em-tot" class="text-slate-900 font-bold">18.38 J</span></span>
+            </div>
+
+            <div class="space-y-1.5 text-[10px] mono">
+              <!-- KE_trans -->
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="font-sans font-medium text-blue-700">KE_trans (½Mv²)</span><span id="em-ket" class="font-bold text-slate-800">12.25 J</span></div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200"><div id="bar-ket" class="h-full bg-blue-500 transition-all duration-75" style="width:50%"></div></div>
+              </div>
+              <!-- KE_rot -->
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="font-sans font-medium text-orange-700">KE_rot (½Iω²)</span><span id="em-ker" class="font-bold text-slate-800">6.13 J</span></div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200"><div id="bar-ker" class="h-full bg-orange-500 transition-all duration-75" style="width:25%"></div></div>
+              </div>
+              <!-- Total ME -->
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="font-sans font-medium text-emerald-700">Total ME (KE + PE)</span><span id="em-me" class="font-bold text-slate-800">18.38 J</span></div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200"><div id="bar-me" class="h-full bg-emerald-500 transition-all duration-75" style="width:100%"></div></div>
+              </div>
+              <!-- Cumulative Loss -->
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="font-sans font-semibold text-rose-700">ΔE_loss = ∫ f_k|v_c| dt</span><span id="em-loss" class="font-bold text-rose-700">0.00 J</span></div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200"><div id="bar-loss" class="h-full bg-rose-500 transition-all duration-75" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT PANEL: SIMULTANEOUS LIVE CALCULATIONS & 2D FBD (~340px) -->
+      <aside class="bg-white border-l border-slate-300 p-2.5 flex flex-col gap-2 overflow-y-auto thin-scroll min-h-0">
+
+        <!-- 1. Condition Check (v ⋚ Rω) -->
+        <section class="rounded-md border border-slate-300 bg-slate-50 p-2 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-700">1. Condition Check (v ⋚ Rω)</span>
+            <span id="c-ftype-badge" class="px-1.5 py-0.5 rounded text-[9px] font-bold mono bg-slate-200 text-slate-700 border border-slate-300">NONE</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 text-[10px] mono text-center">
+            <div class="bg-white border border-slate-200 rounded py-1">
+              <div class="text-[8.5px] font-sans text-slate-500">v_cm</div>
+              <div id="c-vcm" class="font-bold text-blue-700">3.50</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded py-1">
+              <div class="text-[8.5px] font-sans text-slate-500">Rω</div>
+              <div id="c-rw" class="font-bold text-orange-600">3.50</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded py-1">
+              <div class="text-[8.5px] font-sans text-slate-500">v_contact</div>
+              <div id="c-vc" class="font-bold text-rose-700">0.00</div>
+            </div>
+          </div>
+          <div id="c-ineq" class="text-[9.5px] mono bg-white border border-slate-200 rounded px-1.5 py-1 text-slate-700">
+            |f_req| = 0.00 N ≤ μ_s N = 7.84 N
+          </div>
+        </section>
+
+        <!-- 2. Kinematics & Dynamics (Formula = Substitution = Value) -->
+        <section class="rounded-md border border-slate-300 bg-slate-50 p-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-700">2. Live Equations (Formula = Sub = Val)</div>
+          <div class="space-y-1 text-[9.5px] mono text-slate-800 leading-snug">
+            <div id="eq-a" class="bg-white border border-slate-200 rounded px-1.5 py-1">a_cm = (F_net + f)/M = 0.00 m/s²</div>
+            <div id="eq-al" class="bg-white border border-slate-200 rounded px-1.5 py-1">α = (τ_F − f·R)/I = 0.00 rad/s²</div>
+            <div id="eq-f" class="bg-amber-50 border border-amber-200 rounded px-1.5 py-1 text-amber-900">f_active = 0.00 N (NONE) | f_k = 5.88 N</div>
+            <div id="eq-troll" class="bg-blue-50 border border-blue-200 rounded px-1.5 py-1 text-blue-900">t_roll = — (Pure Rolling Active)</div>
+          </div>
+        </section>
+
+        <!-- 3. Energy & Loss Ledger -->
+        <section class="rounded-md border border-slate-300 bg-slate-50 p-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-700">3. Energy &amp; Loss Ledger</div>
+          <div class="grid grid-cols-2 gap-1 text-[9.5px] mono">
+            <div class="bg-white border border-slate-200 rounded px-1.5 py-1"><span class="text-slate-500">KE_t:</span> <b id="l-ket" class="text-blue-700">12.25 J</b></div>
+            <div class="bg-white border border-slate-200 rounded px-1.5 py-1"><span class="text-slate-500">KE_r:</span> <b id="l-ker" class="text-orange-600">6.13 J</b></div>
+            <div class="bg-white border border-slate-200 rounded px-1.5 py-1"><span class="text-slate-500">KE_tot:</span> <b id="l-ketot" class="text-slate-900">18.38 J</b></div>
+            <div class="bg-rose-50 border border-rose-200 rounded px-1.5 py-1"><span class="text-rose-700">ΔE_loss:</span> <b id="l-loss" class="text-rose-700">0.00 J</b></div>
+          </div>
+          <div class="text-[9px] mono text-slate-600 px-0.5">P_loss = f_k·|v_c| = <span id="l-ploss" class="font-bold text-rose-700">0.00 W</span> &nbsp;|&nbsp; I = <span id="l-I" class="font-bold">0.49</span> kg·m²</div>
+        </section>
+
+        <!-- 4. Synchronized 2D Free Body Diagram -->
+        <section class="rounded-md border border-slate-300 bg-slate-50 p-2 flex flex-col flex-1 min-h-[145px]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-700">4. Synchronized 2D FBD</span>
+            <span class="text-[9px] mono text-slate-500">mg, N, F, f, v_top, v_bot</span>
+          </div>
+          <div class="relative flex-1 min-h-[120px] bg-white border border-slate-200 rounded">
+            <canvas id="canvas-fbd" class="w-full h-full block"></canvas>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & SIMULATION STATE (Single source of truth)
+    // =========================================================================
+    const G = 9.8;
+    const EPS_SLIP = 0.025;
+
+    const BODIES = {
+      solid_sphere:  { name: 'Solid Sphere',       c: 0.4,   color: 0x059669, stripe: 0xa7f3d0 },
+      hollow_sphere: { name: 'Hollow Sphere',      c: 2 / 3, color: 0x7c3aed, stripe: 0xddd6fe },
+      disc:          { name: 'Solid Cyl. / Disc',  c: 0.5,   color: 0x2563eb, stripe: 0xbfdbfe },
+      ring:          { name: 'Thin Ring',          c: 1.0,   color: 0xe11d48, stripe: 0xfecdd3 }
+    };
+
+    const state = {
+      mode: 'horizontal', // 'horizontal' | 'incline'
+      playing: true,
+      speed: 1.0,
+      t: 0,
+      bodyKey: 'disc',
+      M: 2.0,
+      R: 0.70,
+      v0: 3.5,
+      w0: 5.0,
+      angleDeg: 20,
+      muS: 0.40,
+      muK: 0.30,
+      Fext: 0.0,
+      hRatio: 0.0, // h / R in [-1, 1]
+      // Dynamic kinematics
+      x: -8.0,
+      theta: 0,
+      v: 3.5,
+      w: 5.0,
+      energyLoss: 0.0,
+      initME: 0.0,
+      // Traces
+      history: [],
+      maxHistory: 260,
+      cycloid: [],
+      maxCycloid: 420
+    };
+
+    const vis = { vel: true, frc: true, cyc: true, iaor: true };
+
+    // =========================================================================
+    // 2. SINGLE-SOURCE-OF-TRUTH PURE PHYSICS FUNCTION
+    //    Sign convention: +x is right (or downhill in incline), +ω is clockwise.
+    // =========================================================================
+    function computePhysics(s) {
+      const c = BODIES[s.bodyKey].c;
+      const M = s.M;
+      const R = s.R;
+      const I = c * M * R * R;
+      const v = s.v;
+      const w = s.w;
+      const Rw = R * w;
+      const v_contact = v - Rw;
+
+      const isIncline = s.mode === 'incline';
+      const rad = isIncline ? (s.angleDeg * Math.PI) / 180 : 0;
+      const sinT = Math.sin(rad);
+      const cosT = Math.cos(rad);
+
+      const N = M * G * cosT;
+      const mgSin = M * G * sinT;
+      const f_max_s = s.muS * N;
+      const f_k = s.muK * N;
+
+      const F = s.Fext;
+      const h = s.hRatio * R;
+      const F_net_drive = mgSin + F; // parallel to surface along +x
+      const tau_F = F * h;           // clockwise torque about CM
+
+      // Required friction f_req to maintain pure rolling (a_cm = α*R):
+      // (F_net_drive + f)/M = (tau_F - f*R)/(c*M*R^2) * R
+      // => c*(F_net_drive + f) = F*(h/R) - f
+      // => f_req = (F*(h/R) - c*F_net_drive) / (1 + c)
+      const f_req = (F * s.hRatio - c * F_net_drive) / (1 + c);
+
+      let f_active = 0;
+      let frictionType = 'NONE';
+      let regime = 'PURE_ROLLING';
+      let a_cm = 0;
+      let alpha = 0;
+      let powerLost = 0;
+
+      if (Math.abs(v_contact) < EPS_SLIP && Math.abs(f_req) <= f_max_s + 1e-6) {
+        f_active = f_req;
+        frictionType = Math.abs(f_active) < 1e-4 ? 'NONE' : 'STATIC';
+        regime = 'PURE_ROLLING';
+        a_cm = (F_net_drive + f_active) / M;
+        alpha = a_cm / R;
+        powerLost = 0;
+      } else {
+        // Slipping / Skidding: Kinetic friction opposes relative motion of contact point
+        if (Math.abs(v_contact) >= EPS_SLIP) {
+          f_active = v_contact > 0 ? -f_k : f_k;
+          regime = v_contact > 0 ? 'FORWARD_SLIP' : 'BACKWARD_SLIP';
+        } else {
+          // Impending slip exceeds static friction limit
+          f_active = f_req > 0 ? f_k : -f_k;
+          regime = f_req > 0 ? 'BACKWARD_SLIP' : 'FORWARD_SLIP';
+        }
+        frictionType = f_k < 1e-4 ? 'NONE' : 'KINETIC';
+        a_cm = (F_net_drive + f_active) / M;
+        alpha = (tau_F - f_active * R) / I;
+        powerLost = Math.abs(f_active * v_contact);
+      }
+
+      // Potential energy relative to lowest point of track (x = +10)
+      const PE = isIncline ? M * G * (10 - s.x) * sinT : 0;
+      const KE_trans = 0.5 * M * v * v;
+      const KE_rot = 0.5 * I * w * w;
+      const KE_total = KE_trans + KE_rot;
+      const ME = KE_total + PE;
+
+      // Exact JEE formula for time to pure rolling on horizontal surface with F=0
+      let t_roll = null;
+      if (!isIncline && Math.abs(F) < 0.01 && s.muK > 0.001 && Math.abs(v_contact) >= EPS_SLIP) {
+        t_roll = Math.abs(v_contact) / (s.muK * G * (1 + 1 / c));
+      }
+
+      return {
+        c, I, M, R, v, w, Rw, v_contact,
+        rad, sinT, cosT, N, mgSin, F, h, F_net_drive, tau_F,
+        f_req, f_max_s, f_k, f_active, frictionType, regime,
+        a_cm, alpha, powerLost,
+        KE_trans, KE_rot, KE_total, PE, ME, t_roll
+      };
+    }
+
+    // =========================================================================
+    // 3. THREE.JS BRIGHT STUDIO SCENE
+    // =========================================================================
+    const wrap3d = document.getElementById('canvas-3d');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf8fafc);
+    scene.fog = new THREE.Fog(0xf8fafc, 28, 72);
+
+    const camera = new THREE.PerspectiveCamera(40, wrap3d.clientWidth / Math.max(1, wrap3d.clientHeight), 0.1, 120);
+    camera.position.set(0, 4.6, 13.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap3d.clientWidth, wrap3d.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    wrap3d.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.target.set(0, 0.9, 0);
+
+    // Bright daylight lighting
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.98));
+    const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+    sun.position.set(8, 18, 10);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+    sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+    scene.add(sun);
+
+    const floorGrid = new THREE.GridHelper(50, 50, 0x94a3b8, 0xe2e8f0);
+    floorGrid.position.y = -0.02;
+    scene.add(floorGrid);
+
+    const trackGroup = new THREE.Group();
+    scene.add(trackGroup);
+
+    const trackSlab = new THREE.Mesh(
+      new THREE.BoxGeometry(22, 0.22, 4.8),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.72, metalness: 0.05 })
+    );
+    trackSlab.position.y = -0.11;
+    trackSlab.receiveShadow = true;
+    trackGroup.add(trackSlab);
+
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4 });
+    const railF = new THREE.Mesh(new THREE.BoxGeometry(22, 0.045, 0.07), railMat);
+    railF.position.set(0, 0.015, 2.36); trackGroup.add(railF);
+    const railB = railF.clone(); railB.position.z = -2.36; trackGroup.add(railB);
+
+    const tickMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8 });
+    for (let x = -10; x <= 10; x += 2) {
+      const tk = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.012, 4.6), tickMat);
+      tk.position.set(x, 0.006, 0);
+      trackGroup.add(tk);
+    }
+
+    function makeStripeTex(baseHex, stripeHex) {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#' + baseHex.toString(16).padStart(6, '0');
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = '#' + stripeHex.toString(16).padStart(6, '0');
+      ctx.fillRect(0, 0, 256, 36);
+      ctx.fillRect(0, 110, 256, 36);
+      ctx.fillRect(0, 220, 256, 36);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createBodyMesh(key, R) {
+      const g = new THREE.Group();
+      const b = BODIES[key];
+      const tex = makeStripeTex(b.color, b.stripe);
+      if (key === 'disc') {
+        const m = new THREE.Mesh(
+          new THREE.CylinderGeometry(R, R, 0.66, 36),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, metalness: 0.2 })
+        );
+        m.rotation.x = Math.PI / 2; m.castShadow = true; g.add(m);
+        for (let i = 0; i < 4; i++) {
+          const sp = new THREE.Mesh(new THREE.BoxGeometry(R * 1.88, 0.045, 0.69), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+          sp.rotation.z = (i * Math.PI) / 4; g.add(sp);
+        }
+      } else if (key === 'ring') {
+        const m = new THREE.Mesh(
+          new THREE.TorusGeometry(R * 0.88, R * 0.12, 18, 44),
+          new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.3, metalness: 0.35 })
+        );
+        m.castShadow = true; g.add(m);
+        const s1 = new THREE.Mesh(new THREE.BoxGeometry(R * 1.72, 0.04, 0.04), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+        g.add(s1);
+        const s2 = s1.clone(); s2.rotation.z = Math.PI / 2; g.add(s2);
+      } else if (key === 'solid_sphere') {
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(R, 32, 22),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3, metalness: 0.2 })
+        );
+        m.castShadow = true; g.add(m);
+      } else {
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(R, 28, 18),
+          new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.65 })
+        );
+        m.castShadow = true; g.add(m);
+        g.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.006, 14, 10), new THREE.MeshBasicMaterial({ color: 0x0f172a, wireframe: true, transparent: true, opacity: 0.3 })));
+      }
+      // Glowing cyan rim marker dot for cycloid path
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0x06b6d4 }));
+      dot.position.set(0, R, key === 'disc' ? 0.37 : 0.14);
+      g.add(dot);
+      return g;
+    }
+
+    let bodyMesh = createBodyMesh(state.bodyKey, state.R);
+    trackGroup.add(bodyMesh);
+
+    // 3D Force & Velocity Arrows
+    function makeArrow(hex) {
+      const a = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, hex, 0.32, 0.18);
+      trackGroup.add(a);
+      return a;
+    }
+    const arrows = {
+      vcm:  makeArrow(0x2563eb), // blue
+      vtop: makeArrow(0xea580c), // orange
+      vbot: makeArrow(0xe11d48), // rose
+      mg:   makeArrow(0xdc2626), // red
+      N:    makeArrow(0x059669), // emerald
+      f:    makeArrow(0xd97706), // amber
+      Fext: makeArrow(0xdb2777)  // magenta
+    };
+
+    const labelsLayer = document.getElementById('labels-3d');
+    function makeBadge(color) {
+      const el = document.createElement('div');
+      el.className = 'vec-badge';
+      el.style.color = color;
+      labelsLayer.appendChild(el);
+      return el;
+    }
+    const badges = {
+      vcm:  makeBadge('#2563eb'),
+      vtop: makeBadge('#ea580c'),
+      vbot: makeBadge('#e11d48'),
+      mg:   makeBadge('#dc2626'),
+      N:    makeBadge('#059669'),
+      f:    makeBadge('#d97706'),
+      Fext: makeBadge('#db2777')
+    };
+
+    function placeArrow(arrow, badge, ox, oy, oz, dx, dy, dz, show, txt) {
+      const len = Math.hypot(dx, dy, dz);
+      if (!show || len < 0.08) {
+        arrow.visible = false;
+        badge.style.opacity = '0';
+        return;
+      }
+      const cLen = Math.min(len, 4.0);
+      arrow.visible = true;
+      arrow.position.set(ox, oy, oz);
+      arrow.setDirection(new THREE.Vector3(dx / len, dy / len, dz / len));
+      arrow.setLength(cLen, Math.min(0.32, cLen * 0.35), 0.17);
+
+      const tipLocal = new THREE.Vector3(ox + (dx / len) * (cLen + 0.3), oy + (dy / len) * (cLen + 0.3), oz);
+      const tipWorld = tipLocal.applyMatrix4(trackGroup.matrixWorld);
+      const p = tipWorld.project(camera);
+      if (p.z > 1) { badge.style.opacity = '0'; return; }
+      const w = wrap3d.clientWidth, h = wrap3d.clientHeight;
+      badge.style.opacity = '1';
+      badge.style.left = `${(p.x * 0.5 + 0.5) * w}px`;
+      badge.style.top = `${(-p.y * 0.5 + 0.5) * h}px`;
+      badge.textContent = txt;
+    }
+
+    // Orange IAOR marker dot at contact point
+    const iaorMesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.15, 0.27, 28),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, side: THREE.DoubleSide })
+    );
+    iaorMesh.rotation.x = -Math.PI / 2;
+    iaorMesh.position.y = 0.025;
+    trackGroup.add(iaorMesh);
+
+    // Glowing cyan cycloid trail
+    const cycGeo = new THREE.BufferGeometry();
+    cycGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(state.maxCycloid * 3), 3));
+    const cycLine = new THREE.Line(cycGeo, new THREE.LineBasicMaterial({ color: 0x06b6d4, linewidth: 2 }));
+    cycLine.frustumCulled = false;
+    trackGroup.add(cycLine);
+
+    function clearCycloid() { state.cycloid = []; cycGeo.setDrawRange(0, 0); }
+    function pushCycloid() {
+      const zOff = state.bodyKey === 'disc' ? 0.37 : 0.14;
+      state.cycloid.push(state.x + state.R * Math.sin(state.theta), state.R + state.R * Math.cos(state.theta), zOff);
+      if (state.cycloid.length > state.maxCycloid * 3) state.cycloid.splice(0, 3);
+      const attr = cycGeo.getAttribute('position');
+      for (let i = 0; i < state.cycloid.length; i++) attr.array[i] = state.cycloid[i];
+      attr.needsUpdate = true;
+      cycGeo.setDrawRange(0, state.cycloid.length / 3);
+    }
+
+    function rebuildBody() {
+      trackGroup.remove(bodyMesh);
+      bodyMesh = createBodyMesh(state.bodyKey, state.R);
+      trackGroup.add(bodyMesh);
+      clearCycloid();
+    }
+
+    // =========================================================================
+    // 4. FIXED-TIMESTEP SUB-STEPPING INTEGRATOR (10 sub-steps per frame)
+    // =========================================================================
+    function stepSimulation(dt) {
+      const subSteps = 10;
+      const h = dt / subSteps;
+      for (let i = 0; i < subSteps; i++) {
+        const p = computePhysics(state);
+        const prevSlip = p.v_contact;
+
+        // Accumulate heat loss strictly during kinetic friction slipping
+        state.energyLoss += p.powerLost * h;
+
+        state.v += p.a_cm * h;
+        state.w += p.alpha * h;
+        const newSlip = state.v - state.R * state.w;
+
+        // Clean snap to pure rolling if kinetic friction crosses zero slip velocity
+        if (p.frictionType === 'KINETIC' && prevSlip * newSlip <= 0) {
+          const vPure = (state.v + p.c * state.R * state.w) / (1 + p.c);
+          state.v = vPure;
+          state.w = vPure / state.R;
+        }
+
+        state.x += state.v * h;
+        state.theta += state.w * h;
+        state.t += h;
+      }
+
+      if (state.x > 10.2 || state.x < -10.2) {
+        resetSim();
+        return;
+      }
+
+      pushCycloid();
+      const cur = computePhysics(state);
+      state.history.push({ v: cur.v, rw: cur.Rw, vc: cur.v_contact });
+      if (state.history.length > state.maxHistory) state.history.shift();
+    }
+
+    // =========================================================================
+    // 5. SYNCHRONIZED RENDERING: 3D, CHART, ENERGY METER, LIVE MATH & 2D FBD
+    // =========================================================================
+    const chartCanvas = document.getElementById('canvas-chart'), chartCtx = chartCanvas.getContext('2d');
+    const fbdCanvas = document.getElementById('canvas-fbd'), fbdCtx = fbdCanvas.getContext('2d');
+
+    function drawChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = chartCanvas.clientWidth, h = chartCanvas.clientHeight;
+      if (!w || !h) return;
+      if (chartCanvas.width !== w * dpr || chartCanvas.height !== h * dpr) {
+        chartCanvas.width = w * dpr; chartCanvas.height = h * dpr;
+      }
+      chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      chartCtx.clearRect(0, 0, w, h);
+
+      // Subtle horizontal grid
+      chartCtx.strokeStyle = '#e2e8f0'; chartCtx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        const y = (h / 4) * i;
+        chartCtx.beginPath(); chartCtx.moveTo(0, y); chartCtx.lineTo(w, y); chartCtx.stroke();
+      }
+      // Zero axis
+      chartCtx.strokeStyle = '#94a3b8'; chartCtx.setLineDash([2, 2]);
+      chartCtx.beginPath(); chartCtx.moveTo(0, h * 0.5); chartCtx.lineTo(w, h * 0.5); chartCtx.stroke();
+      chartCtx.setLineDash([]);
+
+      if (state.history.length < 2) return;
+      let maxAbs = 5;
+      state.history.forEach(pt => { maxAbs = Math.max(maxAbs, Math.abs(pt.v), Math.abs(pt.rw), Math.abs(pt.vc)); });
+      maxAbs *= 1.15;
+
+      const plot = (key, col, dash) => {
+        chartCtx.strokeStyle = col; chartCtx.lineWidth = dash ? 1.6 : 2;
+        chartCtx.setLineDash(dash || []);
+        chartCtx.beginPath();
+        state.history.forEach((pt, idx) => {
+          const x = (idx / (state.maxHistory - 1)) * w;
+          const y = h * 0.5 - (pt[key] / maxAbs) * (h * 0.44);
+          if (idx === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
+        });
+        chartCtx.stroke();
+        chartCtx.setLineDash([]);
+      };
+      plot('v', '#2563eb');
+      plot('rw', '#ea580c');
+      plot('vc', '#e11d48', [4, 3]);
+    }
+
+    function drawFBD(p) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = fbdCanvas.clientWidth, h = fbdCanvas.clientHeight;
+      if (!w || !h) return;
+      if (fbdCanvas.width !== w * dpr || fbdCanvas.height !== h * dpr) {
+        fbdCanvas.width = w * dpr; fbdCanvas.height = h * dpr;
+      }
+      fbdCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fbdCtx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5, cy = h * 0.52, r = Math.min(34, h * 0.28);
+
+      // Ground
+      fbdCtx.strokeStyle = '#64748b'; fbdCtx.lineWidth = 2;
+      fbdCtx.beginPath(); fbdCtx.moveTo(cx - 95, cy + r); fbdCtx.lineTo(cx + 95, cy + r); fbdCtx.stroke();
+
+      // Body circle
+      fbdCtx.fillStyle = '#eff6ff'; fbdCtx.strokeStyle = '#2563eb'; fbdCtx.lineWidth = 2;
+      fbdCtx.beginPath(); fbdCtx.arc(cx, cy, r, 0, Math.PI * 2); fbdCtx.fill(); fbdCtx.stroke();
+
+      const arr = (x1, y1, x2, y2, col, label, lx, ly) => {
+        fbdCtx.strokeStyle = col; fbdCtx.fillStyle = col; fbdCtx.lineWidth = 2;
+        fbdCtx.beginPath(); fbdCtx.moveTo(x1, y1); fbdCtx.lineTo(x2, y2); fbdCtx.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        fbdCtx.beginPath();
+        fbdCtx.moveTo(x2, y2);
+        fbdCtx.lineTo(x2 - 6 * Math.cos(ang - 0.5), y2 - 6 * Math.sin(ang - 0.5));
+        fbdCtx.lineTo(x2 - 6 * Math.cos(ang + 0.5), y2 - 6 * Math.sin(ang + 0.5));
+        fbdCtx.closePath(); fbdCtx.fill();
+        if (label) {
+          fbdCtx.font = 'bold 9.5px JetBrains Mono, monospace';
+          fbdCtx.fillText(label, lx, ly);
+        }
+      };
+
+      // mg & N
+      arr(cx, cy, cx, cy + r + 18, '#dc2626', 'mg', cx + 5, cy + r + 16);
+      arr(cx, cy + r, cx, cy - r - 18, '#059669', 'N', cx + 5, cy - r - 11);
+
+      // Friction at contact
+      if (Math.abs(p.f_active) > 0.05) {
+        const dir = p.f_active > 0 ? 1 : -1;
+        const lbl = p.frictionType === 'STATIC' ? 'f_s' : 'f_k';
+        arr(cx, cy + r, cx + dir * 48, cy + r, '#d97706', `${lbl}`, cx + dir * 24 - (dir < 0 ? 14 : 0), cy + r - 5);
+      }
+
+      // External force F
+      if (Math.abs(p.F) > 0.1) {
+        const yF = cy - state.hRatio * (r - 2);
+        const dir = p.F > 0 ? 1 : -1;
+        arr(cx, yF, cx + dir * 48, yF, '#db2777', 'F', cx + dir * 52 - (dir < 0 ? 10 : 0), yF + 3);
+      }
+
+      // Velocity labels top/bottom
+      fbdCtx.fillStyle = '#0f172a'; fbdCtx.font = '9px JetBrains Mono, monospace';
+      fbdCtx.fillText(`v_top=${(p.v + p.Rw).toFixed(1)}`, cx - r - 54, cy - r + 4);
+      fbdCtx.fillText(`v_bot=${p.v_contact.toFixed(1)}`, cx - r - 54, cy + r - 12);
+    }
+
+    function syncAll() {
+      const p = computePhysics(state);
+      trackGroup.rotation.z = -p.rad;
+      trackGroup.updateMatrixWorld();
+
+      bodyMesh.position.set(state.x, p.R, 0);
+      bodyMesh.rotation.z = -state.theta;
+
+      iaorMesh.visible = vis.iaor;
+      iaorMesh.position.set(state.x, 0.025, 0);
+      cycLine.visible = vis.cyc;
+
+      // 3D Vectors
+      const vS = 0.36, fS = 0.12;
+      placeArrow(arrows.vcm,  badges.vcm,  state.x, p.R, 0.45, p.v * vS, 0, 0, vis.vel, `v_cm ${p.v.toFixed(2)}`);
+      placeArrow(arrows.vtop, badges.vtop, state.x, 2 * p.R + 0.05, 0.45, (p.v + p.Rw) * vS, 0, 0, vis.vel, `v+Rω ${(p.v + p.Rw).toFixed(2)}`);
+      placeArrow(arrows.vbot, badges.vbot, state.x, 0.06, 0.45, p.v_contact * vS, 0, 0, vis.vel && Math.abs(p.v_contact) > 0.08, `v_c ${p.v_contact.toFixed(2)}`);
+
+      const fLabel = p.frictionType === 'STATIC' ? 'f_s' : p.frictionType === 'KINETIC' ? 'f_k' : 'f';
+      placeArrow(arrows.mg,   badges.mg,   state.x, p.R, -0.1, p.mgSin * fS * 0.7, -p.N * fS * 0.7, 0, vis.frc, `mg ${(p.M * G).toFixed(1)}N`);
+      placeArrow(arrows.N,    badges.N,    state.x, 0.04, -0.1, 0, p.N * fS * 0.7, 0, vis.frc, `N ${p.N.toFixed(1)}N`);
+      placeArrow(arrows.f,    badges.f,    state.x, 0.05, 0, p.f_active * fS * 1.4, 0, 0, vis.frc && Math.abs(p.f_active) > 0.05, `${fLabel} ${p.f_active.toFixed(2)}N`);
+      placeArrow(arrows.Fext, badges.Fext, state.x, p.R + p.h, 0.35, p.F * fS * 0.9, 0, 0, vis.frc && Math.abs(p.F) > 0.1, `F ${p.F.toFixed(1)}N`);
+
+      // Top Status Banner
+      const banner = document.getElementById('regime-banner');
+      const dot = document.getElementById('regime-dot');
+      const txt = document.getElementById('regime-text');
+      if (p.regime === 'PURE_ROLLING') {
+        banner.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10.5px] font-bold mono bg-emerald-50 border-emerald-400 text-emerald-800 whitespace-nowrap';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        txt.textContent = 'PURE ROLLING: v = Rω (v_contact = 0)';
+      } else if (p.regime === 'FORWARD_SLIP') {
+        banner.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10.5px] font-bold mono bg-amber-50 border-amber-500 text-amber-900 whitespace-nowrap';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        txt.textContent = 'FORWARD SLIPPING / SKIDDING: v > Rω (f_k backward)';
+      } else {
+        banner.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10.5px] font-bold mono bg-indigo-50 border-indigo-400 text-indigo-800 whitespace-nowrap';
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500';
+        txt.textContent = 'BACKWARD SLIPPING: v < Rω (f_k forward)';
+      }
+
+      // Viewport telemetry
+      document.getElementById('vp-t').textContent = state.t.toFixed(2);
+      document.getElementById('vp-x').textContent = state.x.toFixed(2);
+
+      // Right Panel: Condition Check
+      document.getElementById('c-vcm').textContent = p.v.toFixed(2);
+      document.getElementById('c-rw').textContent = p.Rw.toFixed(2);
+      document.getElementById('c-vc').textContent = p.v_contact.toFixed(2);
+      document.getElementById('c-ftype-badge').textContent = p.frictionType;
+      document.getElementById('c-ineq').textContent = `|f_req| = ${Math.abs(p.f_req).toFixed(2)} N ${Math.abs(p.f_req) <= p.f_max_s ? '≤' : '>'} μ_s·N = ${p.f_max_s.toFixed(2)} N`;
+
+      // Right Panel: Equations
+      document.getElementById('eq-a').textContent = `a_cm = (${p.F_net_drive.toFixed(1)} + ${p.f_active.toFixed(2)})/${p.M.toFixed(1)} = ${p.a_cm.toFixed(2)} m/s²`;
+      document.getElementById('eq-al').textContent = `α = (${p.tau_F.toFixed(2)} − ${(p.f_active * p.R).toFixed(2)})/${p.I.toFixed(2)} = ${p.alpha.toFixed(2)} rad/s²`;
+      const dirTxt = Math.abs(p.f_active) < 0.01 ? '—' : p.f_active > 0 ? 'RIGHT / +x' : 'LEFT / −x';
+      document.getElementById('eq-f').textContent = `f = ${p.f_active.toFixed(2)} N (${p.frictionType}, ${dirTxt}) | f_k = ${p.f_k.toFixed(2)} N`;
+      document.getElementById('eq-troll').textContent = p.t_roll !== null
+        ? `t_roll = |v_c|/(μ_k·g(1+1/c)) = ${p.t_roll.toFixed(2)} s`
+        : p.regime === 'PURE_ROLLING' ? 't_roll = 0.00 s (Pure Rolling Active)' : 't_roll = N/A (external force/incline)';
+
+      // Energy Ledger & Bars
+      const scaleME = Math.max(state.initME, p.ME + state.energyLoss, 1);
+      document.getElementById('em-tot').textContent = `${(p.ME + state.energyLoss).toFixed(2)} J`;
+      document.getElementById('em-ket').textContent = `${p.KE_trans.toFixed(2)} J`;
+      document.getElementById('em-ker').textContent = `${p.KE_rot.toFixed(2)} J`;
+      document.getElementById('em-me').textContent  = `${p.ME.toFixed(2)} J`;
+      document.getElementById('em-loss').textContent = `${state.energyLoss.toFixed(2)} J`;
+
+      document.getElementById('bar-ket').style.width = `${Math.min(100, (p.KE_trans / scaleME) * 100)}%`;
+      document.getElementById('bar-ker').style.width = `${Math.min(100, (p.KE_rot / scaleME) * 100)}%`;
+      document.getElementById('bar-me').style.width  = `${Math.min(100, (p.ME / scaleME) * 100)}%`;
+      document.getElementById('bar-loss').style.width = `${Math.min(100, (state.energyLoss / scaleME) * 100)}%`;
+
+      document.getElementById('l-ket').textContent = `${p.KE_trans.toFixed(2)} J`;
+      document.getElementById('l-ker').textContent = `${p.KE_rot.toFixed(2)} J`;
+      document.getElementById('l-ketot').textContent = `${p.KE_total.toFixed(2)} J`;
+      document.getElementById('l-loss').textContent = `${state.energyLoss.toFixed(2)} J`;
+      document.getElementById('l-ploss').textContent = `${p.powerLost.toFixed(2)} W`;
+      document.getElementById('l-I').textContent = p.I.toFixed(2);
+
+      drawChart();
+      drawFBD(p);
+    }
+
+    // =========================================================================
+    // 6. RESET, PRESETS & EVENT LISTENERS
+    // =========================================================================
+    function resetSim() {
+      state.t = 0; state.energyLoss = 0; state.history = []; clearCycloid();
+      if (state.mode === 'incline') {
+        state.x = -8.5; state.v = state.v0; state.w = state.w0; state.theta = 0;
+      } else {
+        state.x = -8.0; state.v = state.v0; state.w = state.w0; state.theta = 0;
+      }
+      state.initME = computePhysics(state).ME;
+      syncAll();
+    }
+
+    function applyPreset(name) {
+      if (name === 'pure') {
+        state.v0 = 3.5; state.w0 = +(state.v0 / state.R).toFixed(2); state.Fext = 0; state.hRatio = 0;
+      } else if (name === 'skid') {
+        state.v0 = 7.0; state.w0 = 0.0; state.Fext = 0; state.hRatio = 0;
+      } else if (name === 'backspin') {
+        state.v0 = 2.0; state.w0 = 10.0; state.Fext = 0; state.hRatio = 0;
+      } else if (name === 'pulltop') {
+        state.v0 = 0.0; state.w0 = 0.0; state.Fext = 12.0; state.hRatio = 1.0;
+      }
+      document.getElementById('sl-v0').value = state.v0; document.getElementById('val-v0').textContent = `${state.v0.toFixed(1)} m/s`;
+      document.getElementById('sl-w0').value = state.w0; document.getElementById('val-w0').textContent = `${state.w0.toFixed(1)} rad/s`;
+      document.getElementById('sl-fext').value = state.Fext; document.getElementById('val-fext').textContent = `${state.Fext.toFixed(1)} N`;
+      document.getElementById('sl-hr').value = state.hRatio; document.getElementById('val-hr').textContent = `${state.hRatio.toFixed(2)} R`;
+      resetSim();
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('mode-active', b === btn));
+        const angEl = document.getElementById('sl-ang');
+        if (state.mode === 'incline') {
+          angEl.disabled = false;
+          document.getElementById('val-ang').textContent = `${state.angleDeg}°`;
+          state.v0 = 0; state.w0 = 0;
+          document.getElementById('sl-v0').value = 0; document.getElementById('val-v0').textContent = '0.0 m/s';
+          document.getElementById('sl-w0').value = 0; document.getElementById('val-w0').textContent = '0.0 rad/s';
+        } else {
+          angEl.disabled = true;
+          document.getElementById('val-ang').textContent = '0°';
+        }
+        resetSim();
+      });
+    });
+
+    const bind = (id, lblId, fmt, fn) => {
+      document.getElementById(id).addEventListener('input', e => {
+        const val = parseFloat(e.target.value);
+        document.getElementById(lblId).textContent = fmt(val);
+        fn(val);
+        syncAll();
+      });
+    };
+
+    bind('sl-m', 'val-m', v => `${v.toFixed(1)} kg`, v => state.M = v);
+    bind('sl-r', 'val-r', v => `${v.toFixed(2)} m`, v => { state.R = v; rebuildBody(); });
+    bind('sl-v0', 'val-v0', v => `${v.toFixed(1)} m/s`, v => { state.v0 = v; state.v = v; });
+    bind('sl-w0', 'val-w0', v => `${v.toFixed(1)} rad/s`, v => { state.w0 = v; state.w = v; });
+    bind('sl-ang', 'val-ang', v => `${v.toFixed(0)}°`, v => state.angleDeg = v);
+    bind('sl-mus', 'val-mus', v => v.toFixed(2), v => {
+      state.muS = v;
+      if (state.muK > state.muS) {
+        state.muK = state.muS;
+        document.getElementById('sl-muk').value = state.muK;
+        document.getElementById('val-muk').textContent = state.muK.toFixed(2);      }
+    });
+    bind('sl-muk', 'val-muk', v => Math.min(v, state.muS).toFixed(2), v => {
+      const clamped = Math.min(v, state.muS);
+      state.muK = clamped;
+      document.getElementById('sl-muk').value = clamped;
+    });
+    bind('sl-fext', 'val-fext', v => `${v.toFixed(1)} N`, v => state.Fext = v);
+    bind('sl-hr', 'val-hr', v => `${v.toFixed(2)} R`, v => state.hRatio = v);
+
+    document.getElementById('sel-body').addEventListener('change', e => {
+      state.bodyKey = e.target.value;
+      document.getElementById('badge-k2r2').textContent = `k²/R² = ${BODIES[state.bodyKey].c.toFixed(2)}`;
+      rebuildBody();
+      resetSim();
+    });
+
+    ['vel', 'frc', 'cyc', 'iaor'].forEach(k => {
+      document.getElementById(`chk-${k}`).addEventListener('change', e => { vis[k] = e.target.checked; syncAll(); });
+    });
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      state.playing = !state.playing;
+      document.getElementById('btn-play').textContent = state.playing ? 'Pause' : 'Play';
+    });
+    document.getElementById('btn-step').addEventListener('click', () => {
+      state.playing = false;
+      document.getElementById('btn-play').textContent = 'Play';
+      stepSimulation(0.02);
+      syncAll();
+    });
+    document.getElementById('btn-reset').addEventListener('click', resetSim);
+
+    document.querySelectorAll('.spd-btn').forEach(b => b.addEventListener('click', () => {
+      state.speed = parseFloat(b.dataset.spd);
+      document.querySelectorAll('.spd-btn').forEach(x => x.className = 'spd-btn px-1.5 py-0.5 rounded text-[9.5px] mono text-slate-600 hover:bg-white');
+      b.className = 'spd-btn px-1.5 py-0.5 rounded text-[9.5px] mono bg-white text-blue-700 font-bold shadow-sm';
+    }));
+
+    function handleResize() {
+      const w = wrap3d.clientWidth, h = Math.max(1, wrap3d.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      syncAll();
+    }
+    window.addEventListener('resize', handleResize);
+
+    // =========================================================================
+    // 7. ANIMATION LOOP
+    // =========================================================================
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const rawDt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      if (state.playing) stepSimulation(rawDt * state.speed);
+      controls.update();
+      syncAll();
+      renderer.render(scene, camera);
+    }
+
+    window.onload = () => {
+      resetSim();
+      handleResize();
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
