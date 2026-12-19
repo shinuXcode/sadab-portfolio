@@ -296,8 +296,111 @@ export const projects = [
     "logoText": "SD",
     "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#191815\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#ffffff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"42\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#ffffff\">SD</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#ffffff\" opacity=\".8\"/></svg>",
     "visible": true
-  }
-];
+  },
+  {
+    "id": "piyare-mobile-telecom",
+    "title": "Piyare Mobile Telecom",
+    "desc": "An owner-first multi-page mobile retail website and management package backed by Google Sheets and Drive.",
+    "status": "In development",
+    "tags": [
+      "Retail",
+      "Google Sheets",
+      "Google Drive",
+      "Admin CMS",
+      "Repairs"
+    ],
+    "github": "https://github.com/piyareBackend/Piyare_mobile_telecom",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Owner Control Room with session login and staff roles",
+      "Products, orders, repairs, coupons and customer feedback",
+      "Website content, homepage blocks and banner management",
+      "Analytics, low-stock alerts, backups and audit log"
+    ],
+    "problem": "A mobile retail business needs a shared operational view across its website, inventory and repair process.",
+    "solution": "Use Google Sheets for structured records and Google Drive for media and backup storage.",
+    "logoText": "PMT",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#1f5b91\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#fff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#fff\">PMT</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#fff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "security-vision",
+    "title": "Security Vision",
+    "desc": "A responsive CCTV installation and surveillance services website with service cards, gallery, FAQs and booking/contact actions.",
+    "status": "Prototype",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "CCTV",
+      "Responsive web"
+    ],
+    "github": "https://github.com/piyareBackend/cctv-installer-series",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "CCTV installation, remote monitoring and DVR/NVR service sections",
+      "Home, shop, office and business solution cards",
+      "Installation gallery and FAQs",
+      "Booking UI prepared for an API; backend connection is not yet included"
+    ],
+    "problem": "A local CCTV service provider needs a clear mobile-first web presence and contact flow.",
+    "solution": "Build a lightweight responsive website; connect the booking form to a backend before treating it as production booking.",
+    "logoText": "SV",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#34495e\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#fff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#fff\">SV</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#fff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "wedding-invitation",
+    "title": "QR Wedding Invitation",
+    "desc": "A private digital wedding invitation website designed to be opened quickly through a printed QR code.",
+    "status": "Personal project",
+    "tags": [
+      "HTML",
+      "Web",
+      "QR code",
+      "Private website"
+    ],
+    "github": "https://github.com/shinuXcode/wedding-invitation",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Private digital invitation page",
+      "Printed QR code entry point",
+      "Lightweight browser-based access"
+    ],
+    "problem": "Printed invitations can send guests directly to a digital event page without a long URL.",
+    "solution": "Use a QR-linked web page as a simple digital companion to the printed invitation.",
+    "logoText": "WI",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#83536f\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#fff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#fff\">WI</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#fff\" opacity=\".8\"/></svg>",
+    "visible": true
+  },
+  {
+    "id": "sadab-01-legacy",
+    "title": "Sadab_01_ — Earlier Portfolio",
+    "desc": "An earlier personal portfolio website published as an educational project; retained here as a legacy version.",
+    "status": "Archived",
+    "tags": [
+      "Portfolio",
+      "HTML",
+      "Web"
+    ],
+    "github": "https://github.com/shinuXcode/Sadab_01_",
+    "featured": false,
+    "showLiveButton": false,
+    "showGithubButton": true,
+    "features": [
+      "Earlier portfolio presentation",
+      "Educational project published as a website"
+    ],
+    "logoText": "S1",
+    "svgCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" rx=\"28\" fill=\"#55504a\"/><path d=\"M18 96 50 24h16L34 96z\" fill=\"#fff\" opacity=\".14\"/><text x=\"64\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-2\" fill=\"#fff\">S1</text><circle cx=\"101\" cy=\"26\" r=\"7\" fill=\"#fff\" opacity=\".8\"/></svg>",
+    "visible": true
+  }];
 export const skills = [{id:'skill-web',name:'HTML and CSS',level:0,note:'Building responsive interfaces and improving layout fundamentals.'},{id:'skill-python',name:'Python',level:0,note:'Learning programming fundamentals, scripting and problem solving.'},{id:'skill-js',name:'JavaScript and React',level:0,note:'Building interactive web interfaces and CMS-driven applications.'},{id:'skill-apps',name:'Flutter and Dart',level:0,note:'Exploring cross-platform apps and offline-first data workflows.'},{id:'skill-design',name:'UI and UX',level:0,note:'Practising typography, spacing, responsive layout and clear interaction design.'}];
 export const funFacts = [];
 export const lab = [
