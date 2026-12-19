@@ -38,8 +38,8 @@ function mergeContent(value = {}, { migrateCatalog = false } = {}) {
     now: { ...clone(defaultContent.now), ...(value.now || {}) },
     analytics: { ...clone(defaultContent.analytics), ...(value.analytics || {}) },
     socials: Array.isArray(value.socials) ? value.socials : clone(defaultContent.socials),
-    projects: migrateCatalog && catalogVersion < 2 ? mergeProjectCatalog(projects, defaultContent.projects) : projects,
-    projectCatalogVersion: migrateCatalog && catalogVersion < 2 ? 2 : catalogVersion,
+    projects: migrateCatalog && catalogVersion < 3 ? mergeProjectCatalog(projects, defaultContent.projects) : projects,
+    projectCatalogVersion: migrateCatalog && catalogVersion < 3 ? 3 : catalogVersion,
     skills: Array.isArray(value.skills) ? value.skills : clone(defaultContent.skills),
     funFacts: Array.isArray(value.funFacts) ? value.funFacts : clone(defaultContent.funFacts),
     lab: migrateCatalog && catalogVersion < 2 ? mergeProjectCatalog(Array.isArray(value.lab) ? value.lab.filter(item => item.title !== 'New experiment') : [], defaultContent.lab) : (Array.isArray(value.lab) ? value.lab : clone(defaultContent.lab)),
@@ -58,7 +58,7 @@ function freshDocument() {
 function normalizeDocument(raw) {
   if (!raw || typeof raw !== 'object') return freshDocument();
   if (raw.published && raw.draft) return {
-    version: 4, published: mergeContent(raw.published), draft: mergeContent(raw.draft, { migrateCatalog: true }),
+    version: 4, published: mergeContent(raw.published, { migrateCatalog: true }), draft: mergeContent(raw.draft, { migrateCatalog: true }),
     backups: Array.isArray(raw.backups) ? raw.backups.slice(0, MAX_BACKUPS) : [],
     activity: Array.isArray(raw.activity) ? raw.activity.slice(0, MAX_ACTIVITY) : [],
     admin: raw.admin || {},
