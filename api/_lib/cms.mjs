@@ -42,7 +42,7 @@ function mergeContent(value = {}, { migrateCatalog = false } = {}) {
     projectCatalogVersion: migrateCatalog && catalogVersion < 2 ? 2 : catalogVersion,
     skills: Array.isArray(value.skills) ? value.skills : clone(defaultContent.skills),
     funFacts: Array.isArray(value.funFacts) ? value.funFacts : clone(defaultContent.funFacts),
-    lab: Array.isArray(value.lab) ? value.lab : clone(defaultContent.lab),
+    lab: migrateCatalog && catalogVersion < 2 ? mergeProjectCatalog(Array.isArray(value.lab) ? value.lab.filter(item => item.title !== 'New experiment') : [], defaultContent.lab) : (Array.isArray(value.lab) ? value.lab : clone(defaultContent.lab)),
     gallery: Array.isArray(value.gallery) ? value.gallery : clone(defaultContent.gallery),
     labGallery: Array.isArray(value.labGallery) ? value.labGallery : [],
     guestbook: Array.isArray(value.guestbook) ? value.guestbook : clone(defaultContent.guestbook),
