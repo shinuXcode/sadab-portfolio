@@ -29,6 +29,26 @@ const topics=[
 ['Pulley acceleration','a = (m₂−m₁)g/(m₁+m₂+I/R²)',[['m₁ (kg)',2],['m₂ (kg)',4],['I (kg·m²)',1],['R (m)',1],['g (m/s²)',9.8]],(a,b,i,r,g)=>(b-a)*g/(a+b+i/(r*r)),'a (m/s²)','Atwood machine; massless string, no slip, frictionless axle'],
 ['Impulse angular momentum','ΔL = τΔt',[['τ (N·m)',10],['Δt (s)',2]],(t,d)=>t*d,'ΔL (kg·m²/s)','Constant net torque'],
 ['Static balance','τnet = F₁d₁ − F₂d₂',[['F₁ (N)',10],['d₁ (m)',2],['F₂ (N)',20],['d₂ (m)',1]],(a,b,c,d)=>a*b-c*d,'Net torque (N·m)','Opposing moments; zero torque alone does not ensure force balance']
+
+['Angular frequency','ω = 2πf',[['f (Hz)',2]],f=>2*Math.PI*f,'ω (rad/s)','Uniform circular motion'],
+['Period','T = 1/f',[['f (Hz)',2]],f=>1/f,'T (s)','Frequency must be positive'],
+['Centripetal force','F = mv²/r',[['m (kg)',2],['v (m/s)',3],['r (m)',1]],(m,v,r)=>m*v*v/r,'F (N)','Net inward force'],
+['Angular impulse from force','ΔL = rF sinθ Δt',[['r (m)',1],['F (N)',10],['θ (degrees)',90],['t (s)',2]],(r,f,a,t)=>r*f*Math.sin(a*Math.PI/180)*t,'ΔL (kg·m²/s)','Constant force and lever arm'],
+['Disc rolling acceleration','a = 2g sinθ/3',[['g (m/s²)',9.8],['θ (degrees)',30]],(g,a)=>2*g*Math.sin(a*Math.PI/180)/3,'a (m/s²)','Uniform disc, pure rolling'],
+['Sphere rolling acceleration','a = 5g sinθ/7',[['g (m/s²)',9.8],['θ (degrees)',30]],(g,a)=>5*g*Math.sin(a*Math.PI/180)/7,'a (m/s²)','Solid sphere, pure rolling'],
+['Ring rolling acceleration','a = g sinθ/2',[['g (m/s²)',9.8],['θ (degrees)',30]],(g,a)=>g*Math.sin(a*Math.PI/180)/2,'a (m/s²)','Thin ring, pure rolling'],
+['Rolling friction on incline','f = kMg sinθ/(1+k)',[['M (kg)',2],['g (m/s²)',9.8],['θ (degrees)',30],['k = I/MR²',0.5]],(m,g,a,k)=>k*m*g*Math.sin(a*Math.PI/180)/(1+k),'f (N)','Passive rolling down incline; static friction'],
+['Minimum friction coefficient','μ = k tanθ/(1+k)',[['k = I/MR²',0.5],['θ (degrees)',30]],(k,a)=>k*Math.tan(a*Math.PI/180)/(1+k),'μ minimum','Passive rolling down incline'],
+['Rolling from rest','v = √(2gh/(1+k))',[['g (m/s²)',9.8],['h (m)',2],['k = I/MR²',0.5]],(g,h,k)=>Math.sqrt(2*g*h/(1+k)),'v (m/s)','Pure rolling from rest; no energy loss'],
+['Sliding to rolling','t = |v₀ − Rω₀|/[μg(1+1/k)]',[['v₀ (m/s)',5],['R (m)',1],['ω₀ (rad/s)',0],['μ kinetic',0.2],['g (m/s²)',9.8],['k = I/MR²',0.5]],(v,r,w,mu,g,k)=>Math.abs(v-r*w)/(mu*g*(1+1/k)),'t (s)','Horizontal plane; positive ω denotes forward rolling; μ and k positive'],
+['Final rolling speed','v = (v₀ + kRω₀)/(1+k)',[['v₀ (m/s)',5],['R (m)',1],['ω₀ (rad/s)',0],['k = I/MR²',0.5]],(v,r,w,k)=>(v+k*r*w)/(1+k),'v (m/s)','Horizontal plane, kinetic friction until pure rolling'],
+['Pulley tension difference','T₂ − T₁ = Iα/R',[['I (kg·m²)',1],['α (rad/s²)',2],['R (m)',1]],(i,a,r)=>i*a/r,'ΔT (N)','No slip, frictionless axle'],
+['Angular speed after collision','ω = L/I',[['L (kg·m²/s)',5],['I (kg·m²)',2]],(l,i)=>l/i,'ω (rad/s)','Conserved angular momentum about pivot'],
+['Rotational spring','τ = −κθ',[['κ (N·m/rad)',4],['θ (rad)',1]],(k,a)=>-k*a,'τ (N·m)','Linear torsion spring'],
+['Torsional pendulum','T = 2π√(I/κ)',[['I (kg·m²)',2],['κ (N·m/rad)',4]],(i,k)=>2*Math.PI*Math.sqrt(i/k),'T (s)','Linear torsion spring'],
+['Angular momentum of particle','L = rmv sinθ',[['r (m)',1],['m (kg)',2],['v (m/s)',3],['θ (degrees)',90]],(r,m,v,a)=>r*m*v*Math.sin(a*Math.PI/180),'L (kg·m²/s)','About chosen origin'],
+['Centre of mass','xcm = (m₁x₁ + m₂x₂)/(m₁+m₂)',[['m₁ (kg)',2],['x₁ (m)',0],['m₂ (kg)',3],['x₂ (m)',5]],(a,x,b,y)=>(a*x+b*y)/(a+b),'xcm (m)','Two particles; positive total mass'],
+['Rotational work-energy','ΔK = ½I(ω₂²−ω₁²)',[['I (kg·m²)',2],['ω₁ (rad/s)',1],['ω₂ (rad/s)',4]],(i,a,b)=>.5*i*(b*b-a*a),'ΔK (J)','Constant moment of inertia'],
 ];
 const $=id=>document.getElementById(id),sel=$('topic');let fields=[];
 topics.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=t[0];sel.append(o)});
