@@ -87,7 +87,7 @@ export default function Home() {
                     {(item.coverImage || item.coverSvgCode) && (
                       <img
                         className="project-cover"
-                        src={mediaSource({ image: item.coverImage, svgCode: item.coverSvgCode })}
+                        src={mediaSource({ image: item.coverImage, svgCode: item.coverSvgCode, driveFileId: item.coverDriveFileId })}
                         alt={item.coverImageAlt || item.title || 'Project cover'}
                         loading="lazy"
                         decoding="async"
