@@ -33,7 +33,10 @@ export default function Lab() {
       <div className="lab-frame-wrap">
         <div className="lab-frame-head"><strong>{experiment === 'rotation' ? 'Rolling motion & rotational mechanics' : experiment === 'mechanics' ? 'Mechanics experiments' : 'Physics formula explorer'}</strong>
           <a href={'/lab/' + experiment + '.html'} target="_blank" rel="noreferrer">Open full screen ↗</a></div>
-        <iframe key={experiment} title="Interactive physics experiment" src={'/lab/' + experiment + '.html'} loading="lazy" className="lab-frame" />
+        <div className="lab-launch" style={{ padding: '24px', display: 'grid', gap: '12px' }}>
+          <p>Launch the interactive simulation in its own page. All controls, calculations and animations are available there.</p>
+          <a className="btn btn-primary" href={'/lab/' + experiment + '.html'}>Launch experiment →</a>
+        </div>
       </div>
     </section>
     {visible.length ? <div className="grid-cards lab-grid">{visible.map((item, i) => <article className="card lab-card" key={item.id || item.title || i}>
