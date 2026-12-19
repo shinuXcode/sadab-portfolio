@@ -45,3 +45,19 @@
 .page h1,.page h2,.page h3{ text-wrap:balance; scroll-margin-top:96px; }
 .page p,.page li{ text-wrap:pretty; }
 @media(prefers-reduced-motion:reduce){.page,.ai-panel,.theme-panel{animation:none!important;}}
+
+/* Embedded experiment previews must occupy the available canvas on desktop and mobile. */
+.simulation-frame{
+  display:block;
+  width:100%;
+  height:min(80vh,900px);
+  min-height:580px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+}
+.simulation-stage{min-width:0;}
+.simulation-stage .section-head{align-items:center;flex-wrap:wrap;gap:16px;}
+@media(max-width:640px){
+  .simulation-frame{height:72vh;min-height:480px;}
+}
