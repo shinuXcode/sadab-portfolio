@@ -2,6 +2,7 @@ import ProjectLogo from '../components/ProjectLogo';
 import { useState } from 'react';
 import { useSiteContent } from '../SiteContentContext';
 import { useSEO } from '../hooks/useSEO';
+import { isFeatureOn } from '../utils/features';
 
 function driveImage(item) {
   if (item.driveFileId) return `/api/gallery/image?fileId=${encodeURIComponent(item.driveFileId)}`;
@@ -14,9 +15,10 @@ export default function Lab({archiveOnly=false}) {
   const [filter, setFilter] = useState('All');
   const [lightbox, setLightbox] = useState(null);
   useSEO({ title: 'Projects & experiments — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/projects' });
-  const items = (content.lab || []).filter(x => x.type !== 'simulation');
+  const items = (content.lab || []).filter(x => x.type !== 'simulation' && x.visible !== false);
   const gallery = Array.isArray(content.labGallery) ? content.labGallery : [];
   const filters = ['All', ...new Set(items.flatMap((x) => x.tags || []))];
+  const showWorkspace = isFeatureOn(content, 'home', 'physicsLab');
   const visible = filter === 'All' ? items : items.filter((x) => (x.tags || []).includes(filter));
 
   return <div className="page"><div className="container">
@@ -25,7 +27,7 @@ export default function Lab({archiveOnly=false}) {
     <p className="hero-sub">Interactive physics, prototypes and ideas in progress. Explore the experiments or browse the project archive.</p>
     <div className="filter-row">{filters.map((f) => <button key={f} className={`filter-btn ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>{f}</button>)}</div>
     </>}
-    {!archiveOnly && <section className="section lab-workspace" aria-label="Interactive physics simulations">
+    {!archiveOnly && showWorkspace && <section className="section lab-workspace" aria-label="Interactive physics simulations">
       <div className="section-head"><div><span className="eyebrow">Interactive workspace</span><h2 className="section-title">Physics Lab</h2></div></div>
       <p className="hero-sub">Explore motion, forces and formulas directly in the lab. Choose an experiment to begin.</p>
       <div className="lab-tabs" role="group" aria-label="Choose experiment">
@@ -44,7 +46,7 @@ export default function Lab({archiveOnly=false}) {
       <div className="lab-status">{item.status || 'IN PROGRESS'}</div><ProjectLogo item={item}/>
       <h3>{item.title}</h3><p>{item.desc}</p>
       <div className="tag-row">{(item.tags || []).map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-      {item.link && item.link !== '#' && <a className="btn btn-ghost lab-link" href={item.link} target="_blank" rel="noreferrer">Open experiment ↗</a>}
+      {item.link && item.link !== '#' && item.showLiveButton !== false && <a className="btn btn-ghost lab-link" href={item.link} target="_blank" rel="noreferrer">Open experiment ↗</a>}
     </article>)}</div> : <div className="empty-state"><div className="card-icon">🧪</div><h3>The lab is empty.</h3><p>Add unfinished projects from the private Control Room.</p></div>}
 
     {gallery.length > 0 && <section className="section lab-gallery-section">
