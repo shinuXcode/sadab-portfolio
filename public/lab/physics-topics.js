@@ -50,6 +50,35 @@ const topics=[
 ['Centre of mass','xcm = (m₁x₁ + m₂x₂)/(m₁+m₂)',[['m₁ (kg)',2],['x₁ (m)',0],['m₂ (kg)',3],['x₂ (m)',5]],(a,x,b,y)=>(a*x+b*y)/(a+b),'xcm (m)','Two particles; positive total mass'],
 ['Rotational work-energy','ΔK = ½I(ω₂²−ω₁²)',[['I (kg·m²)',2],['ω₁ (rad/s)',1],['ω₂ (rad/s)',4]],(i,a,b)=>.5*i*(b*b-a*a),'ΔK (J)','Constant moment of inertia'],
 ];
+const extraTopics=[
+['Kinematics · displacement','s = ut + ½at²',[['u (m/s)',5],['a (m/s²)',2],['t (s)',3]],(u,a,t)=>u*t+.5*a*t*t,'s (m)','Constant acceleration'],
+['Projectile · range','R = u² sin(2θ)/g',[['u (m/s)',20],['θ (degrees)',45],['g (m/s²)',9.81]],(u,a,g)=>u*u*Math.sin(2*a*Math.PI/180)/g,'R (m)','Level ground, no drag'],
+['Projectile · height','H = u² sin²θ/(2g)',[['u (m/s)',20],['θ (degrees)',45],['g (m/s²)',9.81]],(u,a,g)=>u*u*Math.sin(a*Math.PI/180)**2/(2*g),'H (m)','No drag'],
+['Newton · acceleration','a = F/m',[['F (N)',10],['m (kg)',2]],(f,m)=>f/m,'a (m/s²)','Net force'],
+['Friction · kinetic','f = μmg',[['μ',.3],['m (kg)',5],['g (m/s²)',9.81]],(mu,m,g)=>mu*m*g,'f (N)','Horizontal sliding'],
+['Friction · incline limit','θ = arctan μs',[['μs',.5]],mu=>Math.atan(mu)*180/Math.PI,'θ (degrees)','Block at impending slip'],
+['Work','W = Fs cosθ',[['F (N)',10],['s (m)',3],['θ (degrees)',30]],(f,s,a)=>f*s*Math.cos(a*Math.PI/180),'W (J)','Constant force'],
+['Spring energy','U = ½kx²',[['k (N/m)',100],['x (m)',.1]],(k,x)=>.5*k*x*x,'U (J)','Ideal spring'],
+['Momentum','p = mv',[['m (kg)',2],['v (m/s)',5]],(m,v)=>m*v,'p (kg m/s)','One dimension'],
+['Impulse','J = FΔt',[['F (N)',10],['Δt (s)',2]],(f,t)=>f*t,'J (N s)','Constant net force'],
+['Gravitation','F = Gm₁m₂/r²',[['m₁ (kg)',10],['m₂ (kg)',20],['r (m)',2]],(a,b,r)=>6.6743e-11*a*b/(r*r),'F (N)','Point masses'],
+['Circular motion · banking','v = √(rg tanθ)',[['r (m)',20],['g (m/s²)',9.81],['θ (degrees)',30]],(r,g,a)=>Math.sqrt(r*g*Math.tan(a*Math.PI/180)),'v (m/s)','Frictionless bank'],
+['SHM · spring','T = 2π√(m/k)',[['m (kg)',1],['k (N/m)',100]],(m,k)=>2*Math.PI*Math.sqrt(m/k),'T (s)','Ideal spring'],
+['SHM · pendulum','T = 2π√(L/g)',[['L (m)',1],['g (m/s²)',9.81]],(l,g)=>2*Math.PI*Math.sqrt(l/g),'T (s)','Small angle'],
+['Waves','v = fλ',[['f (Hz)',50],['λ (m)',2]],(f,l)=>f*l,'v (m/s)','Periodic wave'],
+['Fluids · pressure','P = ρgh',[['ρ (kg/m³)',1000],['g (m/s²)',9.81],['h (m)',2]],(r,g,h)=>r*g*h,'P (Pa)','Gauge pressure'],
+['Fluids · buoyancy','F = ρVg',[['ρ (kg/m³)',1000],['V (m³)',.01],['g (m/s²)',9.81]],(r,v,g)=>r*v*g,'F (N)','Displaced fluid'],
+['Thermal · heat','Q = mcΔT',[['m (kg)',1],['c (J/kg K)',4200],['ΔT (K)',10]],(m,c,t)=>m*c*t,'Q (J)','No phase change'],
+['Thermodynamics · gas','P = nRT/V',[['n (mol)',1],['T (K)',300],['V (m³)',.025]],(n,t,v)=>n*8.314*t/v,'P (Pa)','Ideal gas'],
+['Electrostatics','F = kq₁q₂/r²',[['q₁ (C)',.000001],['q₂ (C)',.000001],['r (m)',1]],(a,b,r)=>8.98755e9*a*b/(r*r),'F (N)','Signed radial force in vacuum'],
+['Electricity · Ohm','I = V/R',[['V (V)',12],['R (Ω)',6]],(v,r)=>v/r,'I (A)','Ohmic resistor'],
+['Electricity · power','P = VI',[['V (V)',12],['I (A)',2]],(v,i)=>v*i,'P (W)','DC'],
+['Magnetism','F = qvB sinθ',[['q (C)',.000001],['v (m/s)',1000],['B (T)',1],['θ (degrees)',90]],(q,v,b,a)=>q*v*b*Math.sin(a*Math.PI/180),'F (N)','Signed charge'],
+['Optics · thin lens','1/f = 1/v − 1/u',[['f (m)',.2],['u (m)',-1]],(f,u)=>1/(1/f+1/u),'v (m)','Cartesian sign convention'],
+['Modern · photon','E = hc/λ',[['λ (nm)',500]],l=>6.62607015e-34*299792458/(l*1e-9),'E (J)','Vacuum wavelength'],
+['Modern · de Broglie','λ = h/p',[['p (kg m/s)',1e-24]],p=>6.62607015e-34/p,'λ (m)','Nonzero momentum']
+];topics.push(...extraTopics);
+
 const $=id=>document.getElementById(id),sel=$('topic');let fields=[];
 topics.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=t[0];sel.append(o)});
 function calculate(){let t=topics[+sel.value],v=fields.map(x=>x.valueAsNumber);let n=t[3](...v);$('result').textContent=v.every(Number.isFinite)&&Number.isFinite(n)?n.toFixed(4)+' '+t[4]:'Invalid input';plot(t,v);}
