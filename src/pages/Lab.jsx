@@ -12,7 +12,7 @@ export default function Lab({archiveOnly=false}) {
   const [experiment, setExperiment] = useState('rotation');
   const [filter, setFilter] = useState('All');
   const [lightbox, setLightbox] = useState(null);
-  useSEO({ title: 'Lab — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/lab' });
+  useSEO({ title: 'Projects & experiments — Sadab.dev', description: 'Interactive physics experiments by Mohammad Sadab: 3D rolling motion, friction, torque and JEE mechanics.', path: '/projects' });
   const items = (content.lab || []).filter(x => x.type !== 'simulation');
   const gallery = Array.isArray(content.labGallery) ? content.labGallery : [];
   const filters = ['All', ...new Set(items.flatMap((x) => x.tags || []))];
@@ -38,6 +38,7 @@ export default function Lab({archiveOnly=false}) {
       </div>
     </section>}
     {archiveOnly && <h2 className="section-title">Lab archive</h2>}
+    {archiveOnly && <div className="filter-row">{filters.map(f=><button key={f} className={'filter-btn '+(filter===f?'active':'')} onClick={()=>setFilter(f)}>{f}</button>)}</div>}
     {visible.length ? <div className="grid-cards lab-grid">{visible.map((item, i) => <article className="card lab-card" key={item.id || item.title || i}>
       <div className="lab-status">{item.status || 'IN PROGRESS'}</div>{item.imageUrl && <img className="lab-thumb" src={item.imageUrl} alt="" loading="lazy" decoding="async" />}
       <div className="card-icon">{item.icon || '🧪'}</div><h3>{item.title}</h3><p>{item.desc}</p>
