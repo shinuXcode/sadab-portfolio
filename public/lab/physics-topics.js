@@ -52,6 +52,20 @@ const topics=[
 ];
 const $=id=>document.getElementById(id),sel=$('topic');let fields=[];
 topics.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=t[0];sel.append(o)});
-function calculate(){let t=topics[+sel.value],v=fields.map(x=>x.valueAsNumber);let n=t[3](...v);$('result').textContent=v.every(Number.isFinite)&&Number.isFinite(n)?n.toFixed(4)+' '+t[4]:'Invalid input';}
+function calculate(){let t=topics[+sel.value],v=fields.map(x=>x.valueAsNumber);let n=t[3](...v);$('result').textContent=v.every(Number.isFinite)&&Number.isFinite(n)?n.toFixed(4)+' '+t[4]:'Invalid input';plot(t,v);}
 function load(){let t=topics[+sel.value];$('name').textContent=t[0];$('formula').textContent=t[1];$('assumption').textContent=t[5];$('inputs').replaceChildren();fields=[];t[2].forEach(([name,val])=>{let l=document.createElement('label'),x=document.createElement('input');l.textContent=name;x.type='number';x.step='any';x.value=val;x.addEventListener('input',calculate);l.append(x);$('inputs').append(l);fields.push(x)});calculate()}
 sel.onchange=load;$('reset').onclick=load;load();
+function plot(t,v){
+ const c=$('plot'),g=c.getContext('2d'),w=c.width,h=c.height;
+ g.clearRect(0,0,w,h);if(!v.every(Number.isFinite))return;
+ const x0=v[0],span=Math.max(Math.abs(x0)*0.75,1),lo=x0-span,hi=x0+span;
+ const samples=Array.from({length:101},(_,i)=>{let x=lo+(hi-lo)*i/100;return [x,t[3](x,...v.slice(1))]});
+ const good=samples.filter(p=>Number.isFinite(p[1])&&Math.abs(p[1])<1e9);if(!good.length)return;
+ let min=Math.min(...good.map(p=>p[1])),max=Math.max(...good.map(p=>p[1]));if(min===max){min-=1;max+=1}
+ const X=x=>50+(x-lo)/(hi-lo)*(w-75),Y=y=>h-35-(y-min)/(max-min)*(h-65);
+ g.strokeStyle='#505662';g.lineWidth=1;g.beginPath();g.moveTo(50,15);g.lineTo(50,h-35);g.lineTo(w-25,h-35);g.stroke();
+ g.strokeStyle='#f87171';g.lineWidth=2.5;g.beginPath();let started=false;
+ for(const [x,y] of samples){if(!Number.isFinite(y)||Math.abs(y)>=1e9){started=false;continue}if(started)g.lineTo(X(x),Y(y));else{g.moveTo(X(x),Y(y));started=true}}g.stroke();
+ const y=t[3](...v);if(Number.isFinite(y)&&y>=min&&y<=max){g.fillStyle='#fff';g.beginPath();g.arc(X(x0),Y(y),5,0,Math.PI*2);g.fill()}
+ g.fillStyle='#ddd';g.font='13px system-ui';g.fillText(t[2][0][0],w/2-40,h-8);g.fillText(max.toPrecision(3),3,17);g.fillText(min.toPrecision(3),3,h-36);g.fillText(lo.toPrecision(3),50,h-18);g.fillText(hi.toPrecision(3),w-65,h-18);
+}
