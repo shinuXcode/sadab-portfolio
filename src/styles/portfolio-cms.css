@@ -1,0 +1,17 @@
+
+/* Shared readable rhythm and responsive media. */
+.portfolio-logo{width:56px;height:56px;object-fit:contain;border-radius:12px;display:block;flex:none}
+.logo-fallback{display:grid;place-items:center;background:var(--surface-strong);border:1px solid var(--border);font:600 1rem var(--font-mono);color:var(--text)}
+.portfolio-quote{border-left:2px solid var(--accent);padding:.8rem 1.2rem;margin:1.5rem 0;color:var(--text-dim);font-size:1rem;line-height:1.6}
+.simulation-frame,.lab-frame{display:block;width:100%;height:clamp(560px,75vh,1000px);min-height:560px;border:0;background:#fff;border-radius:12px}
+.page .section-title,.page h2{line-height:1.2;letter-spacing:-.025em}
+.page p,.page li{line-height:1.65}
+.page .hero-sub{max-width:68ch;text-wrap:pretty}
+.page .grid-cards{gap:clamp(12px,2vw,24px)}
+.page .project-card,.page .lab-card{display:flex;flex-direction:column;gap:.65rem}
+.page .project-card h3,.page .lab-card h3{line-height:1.3;margin:0}
+.page .project-card p,.page .lab-card p{margin:0}
+.page .tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.page .project-actions{margin-top:auto}
+.navbar .logo{white-space:nowrap}
+@media(max-width:640px){.simulation-frame,.lab-frame{min-height:540px;height:72vh}.page .grid-cards{gap:12px}}
