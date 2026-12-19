@@ -28,7 +28,7 @@ export default function AIGuideWidget() {
     setInput('');
     setBusy(true);
     try {
-      const history = next.slice(-8).map(item => ({ role: item.from === 'user' ? 'user' : 'model', text: item.text }));
+      const history = next.slice(1).slice(-8).map(item => ({ role: item.from === 'user' ? 'user' : 'model', text: item.text }));
       const response = await fetch('/api/ai-guide', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ message, history }),
